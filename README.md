@@ -1,5 +1,30 @@
 # Open Source Contributions
 
-Independent engineering journal by [@bonjin-app](https://github.com/bonjin-app). Evidence before claims: issue research, reproducible tests, upstream PRs, review and verified merges.
+Independent, evidence-based upstream engineering journal by [@bonjin-app](https://github.com/bonjin-app).
 
-Initial focus: Appwrite, Expo, Cloudflare and Ollama. Candidates and local experiments are not merged contributions.
+[Portfolio (GitHub Pages, when enabled)](https://bonjin-app.github.io/opensource-contributions/) · [Policy](docs/policy.md) · [Appwrite first contribution](docs/contributions/appwrite-177.md) · [Research](docs/contributions/appwrite-research.md) · [Mobile Builds RFC draft](docs/appwrite-mobile-builds-rfc.md)
+
+## Current state
+
+- Verified historical public merge: 1 (license not identified; not counted as an OSS merge).
+- Licensed upstream PR closed unmerged: 1.
+- Tracked issue candidates: 14. These are research, not completed upstream contributions.
+- First priority: Appwrite Web SDK issue #177; reply prepared, external posting denied by GitHub integration (403).
+
+## Local development
+
+Requires Python 3.10+ and optionally authenticated GitHub CLI.
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 scripts/portfolio.py build
+python3 -m http.server 8000 --directory _site
+```
+
+Run `python3 scripts/portfolio.py refresh` to verify only explicitly enrolled public PRs using read-only `gh api` requests; review and commit the resulting JSON if desired. Never enroll private/employer/own repositories. Candidates are manually curated. No automated upstream submissions.
+
+## GitHub Pages
+
+Choose **Settings → Pages → Source: GitHub Actions** once, then run **Actions → Publish portfolio**. The workflow checks, refreshes and builds the site; daily refresh does not write back to main. No API key reaches the browser. GitHub administrators must enable Pages; this repository does not claim a deployment until a successful run is verified.
+
+This is not an official Appwrite or Expo project. Maintainers decide whether to accept and merge contributions.

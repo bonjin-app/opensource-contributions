@@ -1,0 +1,128 @@
+[
+  {
+    "repository": "appwrite/sdk-for-web",
+    "number": 177,
+    "title": "Bulk upsert is unavailable in Web SDK",
+    "status": "ready for human submission",
+    "note": "Verified server-only API; comment attempt returned 403; no comment published.",
+    "target": "appwrite/appwrite",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "repository": "appwrite/sdk-for-web",
+    "number": 197,
+    "title": "Subscription acknowledgement on initial connect and reconnect",
+    "status": "investigating",
+    "note": "Pinned SDK methods omit subscribe acknowledgement handling; local mock evidence only. Direct PR #198 closed unmerged.",
+    "target": "appwrite/sdk-generator",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "repository": "appwrite/sdk-for-react-native",
+    "number": 114,
+    "title": "Expo SDK 54 filesystem dependency conflict",
+    "status": "needs reproduction",
+    "note": "Current SDK has peer dependency; confirm supported versions.",
+    "target": "appwrite/sdk-generator",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "repository": "appwrite/sdk-for-react-native",
+    "number": 101,
+    "title": "Heartbeat crash after network/lifecycle transitions",
+    "status": "deferred",
+    "note": "Existing generator PR #1587.",
+    "target": "appwrite/sdk-generator",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "repository": "appwrite/sdk-generator",
+    "number": 2298,
+    "title": "Reconnect backoff and lifecycle events",
+    "status": "deferred",
+    "note": "Other contributors requested assignment.",
+    "target": "appwrite/sdk-generator",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "repository": "appwrite/sdk-generator",
+    "number": 2299,
+    "title": "Undefined API key warning",
+    "status": "deferred",
+    "note": "Existing PR #1949.",
+    "target": "appwrite/sdk-generator",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "repository": "appwrite/sdk-generator",
+    "number": 2257,
+    "title": "Python integer type mapping",
+    "status": "deferred",
+    "note": "Existing PR #2283.",
+    "target": "appwrite/sdk-generator",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "repository": "appwrite/sdk-generator",
+    "number": 2258,
+    "title": "Go enum constants",
+    "status": "deferred",
+    "note": "Existing PR #2279.",
+    "target": "appwrite/sdk-generator",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "repository": "expo/expo",
+    "number": 55083,
+    "title": "Notification namespace lint errors",
+    "status": "needs reproduction",
+    "note": "PR #55117 closed unmerged; investigate before proposing another fix.",
+    "target": "expo/expo",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "repository": "expo/skills",
+    "number": 310,
+    "title": "Metadata configuration examples",
+    "status": "deferred",
+    "note": "Existing PR #332.",
+    "target": "expo/skills",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "repository": "expo/skills",
+    "number": 296,
+    "title": "Expo Go snapshot runner selection",
+    "status": "deferred",
+    "note": "Existing PR #309.",
+    "target": "expo/skills",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "repository": "expo/skills",
+    "number": 263,
+    "title": "Contents lists for long reference files",
+    "status": "deferred",
+    "note": "Existing PR #269.",
+    "target": "expo/skills",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "repository": "ollama/ollama",
+    "number": 10333,
+    "title": "CLI image path parsing",
+    "status": "deferred",
+    "note": "Existing fixes #20355 and #20202 among others.",
+    "target": "ollama/ollama",
+    "checked_on": "2026-12-12"
+  },
+  {
+    "repository": "ollama/ollama",
+    "number": 12954,
+    "title": "Sidebar animation on startup",
+    "status": "deferred",
+    "note": "At least 15 overlapping PRs; no duplicate submission.",
+    "target": "ollama/ollama",
+    "checked_on": "2026-12-12"
+  }
+]

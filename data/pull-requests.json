@@ -1,0 +1,24 @@
+[
+  {
+    "repository": "microsoft/winget-pkgs",
+    "number": 438805,
+    "author": "bonjin-app",
+    "title": "New package: PruneContributors.Prune version 0.1.3",
+    "status": "closed_unmerged",
+    "merged_at": null,
+    "merge_commit_sha": null,
+    "verified_on": "2026-12-12",
+    "license_spdx": "MIT"
+  },
+  {
+    "repository": "myvega2k/Boxiting",
+    "number": 45,
+    "author": "bonjin-app",
+    "title": "Update README.md:",
+    "status": "merged",
+    "merged_at": "2022-03-16T07:44:29Z",
+    "merge_commit_sha": "f5e8ebc741cd8c4a482415640c5fcf735f187263",
+    "verified_on": "2026-12-12",
+    "license_spdx": null
+  }
+]
