@@ -8,8 +8,9 @@ Independent, evidence-based upstream engineering journal by [@bonjin-app](https:
 
 - Verified historical public merge: 1 (license not identified; not counted as an OSS merge).
 - Licensed upstream PR closed unmerged: 1.
-- Tracked issue candidates: 14. These are research, not completed upstream contributions.
-- First priority: Appwrite Web SDK issue #177; published SDK API probe passed, reply prepared, external posting denied by GitHub integration (403).
+- Verified upstream issue filed: [utopia-php/database #1119](https://github.com/utopia-php/database/issues/1119) (open, authored by bonjin-app; not a merge).
+- Tracked issues: 15, including the filed report. Other candidates remain research.
+- First priority: resolve the confirmed ID-only bulk upsert mismatch and validate a focused correction.
 
 ## Local development
 
@@ -30,6 +31,10 @@ The [published SDK probes](repro/appwrite-sdk/) run the installed Web/Node packa
 ## Additional verified Appwrite finding
 
 [Python bulk-operation documentation examples](docs/contributions/appwrite-python-bulk-examples.md): four original examples raise NameError; all five examples with proposed corrections reach the intercepted HTTP boundary using the real Python SDK 29.0.0. [6/6 tests passed](https://github.com/bonjin-app/opensource-contributions/actions/runs/49194767559). External issue creation denied (403), not submitted.
+
+## Live Appwrite / Utopia Database finding
+
+Appwrite 2.8.0 + PostgreSQL: two independent live runs reproduced a new ID-only row being silently skipped on bulk upsert. The expanded suite ran seven isolated cases, with five contract matches and two confirmed mismatches. [Upstream issue #1119](https://github.com/utopia-php/database/issues/1119) · [Live evidence](https://github.com/bonjin-app/opensource-contributions/actions/runs/49207226989) · [Technical analysis](docs/evidence/2026-12-14-live-bulk.md).
 
 ## GitHub Pages
 

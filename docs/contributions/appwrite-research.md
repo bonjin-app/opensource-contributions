@@ -6,6 +6,10 @@ The [announcement FAQ](https://github.com/appwrite/appwrite/blob/main/apps/conso
 
 Proposed first code/documentation PR: align FAQ with the intended contract after maintainers confirm adapter/version exceptions. A draft patch and mock probe exist in the earlier local archive. No upstream issue or PR has been created; the prior issue creation attempt returned 403. Reproduce a valid+invalid batch on an isolated disposable project, check whether the valid row exists after failure, and clean up the fixture. Do not use production data.
 
+## Live bulk upsert follow-up
+
+The discrepancy is now supported by a specific live-server observation rather than a generic documentation claim. [Utopia Database issue #1119](https://github.com/utopia-php/database/issues/1119) was successfully filed by bonjin-app. See the [two-run verification record](../evidence/2026-12-14-live-bulk.md). Do not change the FAQ to a universal atomicity claim while this behavior remains unresolved.
+
 ## Realtime subscription acknowledgement
 
 Issue: https://github.com/appwrite/sdk-for-web/issues/197
