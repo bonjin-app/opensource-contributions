@@ -9,6 +9,15 @@
     "checked_on": "2026-12-14"
   },
   {
+    "repository": "cloudflare/workers-sdk",
+    "number": 17579,
+    "title": "Workflows --local cannot find Workflows running in cf dev",
+    "status": "investigating",
+    "note": "Storage-scope mismatch confirmed by maintainer; peer-filter logic reproduced in isolation, full E2E not run. Vouch gate: discuss direction on issue before PR. Draft comment prepared, not posted.",
+    "target": "cloudflare/workers-sdk",
+    "checked_on": "2026-12-14"
+  },
+  {
     "repository": "appwrite/sdk-for-web",
     "number": 177,
     "title": "Bulk upsert is unavailable in Web SDK",
