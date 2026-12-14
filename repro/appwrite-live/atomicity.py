@@ -136,27 +136,36 @@ def read_row(path, auth, ident):
         return None
     if status != 200 or body.get("$id") != ident or "count" not in body:
         raise RuntimeError(f"Unverified row lookup: HTTP {status}, type={body.get('type', 'unknown')}")
+    if type(body["count"]) is not int:
+        raise RuntimeError("Stored row has unexpected count type; cannot infer absence")
     return body["count"]
 
 
-def run_cases(path, auth, report):
-    existing, control = uid(), uid()
-    baseline = [{"$id": existing, "count": 10}, {"$id": control, "count": 20}]
-    expect("positive control bulk create", call("POST", path, auth, {"rows": baseline}), {201})
-    if read_row(path, auth, existing) != 10 or read_row(path, auth, control) != 20:
-        raise RuntimeError("Positive control rows missing")
+def run_cases(auth, report):
+    # Each case has its own table. The first observed mismatch must not
+    # contaminate the other cases or make the controls meaningless.
     cases = [
-        ("create_duplicate_existing", "POST", lambda n: [
-            {"$id": n, "count": 30}, {"$id": existing, "count": 99}], 409),
-        ("create_missing_required", "POST", lambda n: [
-            {"$id": n, "count": 40}, {"$id": uid()}], 400),
-        ("upsert_missing_required", "PUT", lambda n: [
-            {"$id": existing, "count": 99}, {"$id": n, "count": 50}, {"$id": uid()}], 400),
+        ("create_duplicate_existing", "POST", lambda e, n, bad: [
+            {"$id": n, "count": 30}, {"$id": e, "count": 99}], 409, 10, [None]),
+        ("create_missing_required", "POST", lambda e, n, bad: [
+            {"$id": n, "count": 40}, {"$id": bad}], 400, 10, [None, None]),
+        ("upsert_missing_required", "PUT", lambda e, n, bad: [
+            {"$id": e, "count": 99}, {"$id": n, "count": 50}, {"$id": bad}], 400, 10, [None, None]),
+        ("upsert_new_id_only", "PUT", lambda e, n, bad: [{"$id": n}], 400, 10, [None]),
+        ("upsert_explicit_wrong_type", "PUT", lambda e, n, bad: [
+            {"$id": e, "count": 99}, {"$id": n, "count": 50}, {"$id": bad, "count": "not-an-integer"}], 400, 10, [None, None]),
+        ("upsert_existing_id_only", "PUT", lambda e, n, bad: [{"$id": e}], 200, 10, []),
+        ("upsert_valid", "PUT", lambda e, n, bad: [
+            {"$id": e, "count": 99}, {"$id": n, "count": 50}], 200, 99, [50]),
     ]
-    for name, method, rows, expected in cases:
-        fresh = uid()
-        request_rows = rows(fresh)
-        # Explicitly check every newly generated row, not only the first.
+    for name, method, rows, expected, expected_existing, expected_new in cases:
+        path = create_fixture(auth)
+        existing, control = uid(), uid()
+        baseline = [{"$id": existing, "count": 10}, {"$id": control, "count": 20}]
+        expect("positive control bulk create", call("POST", path, auth, {"rows": baseline}), {201})
+        if read_row(path, auth, existing) != 10 or read_row(path, auth, control) != 20:
+            raise RuntimeError("Positive control rows missing")
+        request_rows = rows(existing, uid(), uid())
         new_ids = [r["$id"] for r in request_rows if r["$id"] != existing]
         if any(read_row(path, auth, ident) is not None for ident in new_ids):
             raise RuntimeError("Fixture collision")
@@ -164,18 +173,24 @@ def run_cases(path, auth, report):
         observed = [read_row(path, auth, ident) for ident in new_ids]
         original = read_row(path, auth, existing)
         control_value = read_row(path, auth, control)
+        # Expose only synthetic labels and numeric counts, not actual IDs or credentials.
+        labels = {existing: "existing", **{ident: "new_" + str(i + 1) for i, ident in enumerate(new_ids)}}
+        returned = body.get("rows")
+        returned_labels = ([labels.get(row.get("$id"), "unexpected") for row in returned]
+                           if isinstance(returned, list) else None)
+        status_ok = code == expected if expected >= 400 else code in {200, 201}
         result = {"case": name, "http_status": code, "expected_status": expected,
-                  "error_type": body.get("type"), "new_rows": observed,
+                  "error_type": body.get("type"), "response_total": body.get("total"),
+                  "response_rows": returned_labels, "new_rows": observed,
                   "existing_value": original, "control_value": control_value}
-        result["contract_observed"] = (code == expected and all(v is None for v in observed)
-                                       and original == 10 and control_value == 20)
+        result["contract_observed"] = (status_ok and observed == expected_new
+                                       and original == expected_existing and control_value == 20)
         report["cases"].append(result)
         print(json.dumps(result), flush=True)
-        if not result["contract_observed"]:
-            # Do not run a later case on a potentially mutated fixture.
-            break
-    if len(report["cases"]) != len(cases) or not all(r["contract_observed"] for r in report["cases"]):
-        raise RuntimeError("Bulk contract not established; inspect per-case results")
+    report["status"] = ("passed" if all(r["contract_observed"] for r in report["cases"])
+                        else "contract_mismatch")
+    if report["status"] != "passed":
+        raise RuntimeError("Documented contract mismatch; see independent case results")
 
 
 def main():
@@ -184,8 +199,7 @@ def main():
     try:
         report["version"] = wait_ready()
         auth = bootstrap()
-        run_cases(create_fixture(auth), auth, report)
-        report["status"] = "passed"
+        run_cases(auth, report)
     finally:
         RESULT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
