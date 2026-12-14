@@ -1,0 +1,32 @@
+name: Appwrite SDK reproduction
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'repro/appwrite-sdk/**'
+      - '.github/workflows/appwrite-repro.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'repro/appwrite-sdk/**'
+      - '.github/workflows/appwrite-repro.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: repro/appwrite-sdk
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Record runtime
+        run: node --version && npm --version
+      - name: Install exact direct SDK versions
+        run: npm install --ignore-scripts --no-audit --no-fund --package-lock=false --registry=https://registry.npmjs.org
+      - name: Run published SDK probes
+        run: npm test

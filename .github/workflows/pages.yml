@@ -7,6 +7,7 @@ on:
     - cron: '23 23 * * *' # 08:23 KST
 permissions:
   contents: read
+  pages: read
 concurrency:
   group: portfolio-pages
   cancel-in-progress: false
@@ -15,6 +16,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      pages_enabled: ${{ steps.pages.outputs.enabled }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -25,12 +28,34 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/portfolio.py refresh
       - run: python3 scripts/portfolio.py build
+      - name: Save standalone preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-preview
+          path: _site/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Check Pages configuration
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          enabled="$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages)"
+          case "$enabled" in
+            true|false) echo "enabled=$enabled" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Unexpected has_pages response"; exit 1 ;;
+          esac
+          if [ "$enabled" = false ]; then
+            echo "::notice::Pages is disabled. Preview artifact is available; enable Settings > Pages > GitHub Actions to publish."
+          fi
       - uses: actions/configure-pages@v5
+        if: steps.pages.outputs.enabled == 'true'
       - uses: actions/upload-pages-artifact@v4
+        if: steps.pages.outputs.enabled == 'true'
         with:
           path: _site
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.pages_enabled == 'true'
     needs: build
     runs-on: ubuntu-latest
     permissions:

@@ -23,8 +23,12 @@ python3 -m http.server 8000 --directory _site
 
 Run `python3 scripts/portfolio.py refresh` to verify only explicitly enrolled public PRs using read-only `gh api` requests; review and commit the resulting JSON if desired. Never enroll private/employer/own repositories. Candidates are manually curated. No automated upstream submissions.
 
+## Appwrite SDK reproduction
+
+The [published SDK probes](repro/appwrite-sdk/) run the installed Web/Node packages in CI. They distinguish API availability and mock-socket timing from live-server verification. No production credentials or upstream writes are used.
+
 ## GitHub Pages
 
-Choose **Settings → Pages → Source: GitHub Actions** once, then run **Actions → Publish portfolio**. The workflow checks, refreshes and builds the site; daily refresh does not write back to main. No API key reaches the browser. GitHub administrators must enable Pages; this repository does not claim a deployment until a successful run is verified.
+Choose **Settings → Pages → Source: GitHub Actions** once, then run **Actions → Publish portfolio**. The workflow checks, refreshes and builds the site; daily refresh does not write back to main. No API key reaches the browser. GitHub administrators must enable Pages; this repository does not claim a deployment until a successful run is verified. While disabled, the workflow still refreshes evidence and saves a downloadable static preview artifact; actual deployment is skipped explicitly.
 
 This is not an official Appwrite or Expo project. Maintainers decide whether to accept and merge contributions.
