@@ -10,7 +10,7 @@ Independent, evidence-based upstream engineering journal by [@bonjin-app](https:
 - Licensed upstream PR closed unmerged: 1.
 - Verified upstream issue filed: [utopia-php/database #1119](https://github.com/utopia-php/database/issues/1119) (open, authored by bonjin-app; not a merge).
 - Tracked issues: 15, including the filed report. Other candidates remain research.
-- First priority: [#1119](https://github.com/utopia-php/database/issues/1119) — one-condition candidate passed all nine live PostgreSQL contract cases; [upstream follow-up published](https://github.com/utopia-php/database/issues/1119#issuecomment-7686998550). Native suite, PR and review remain outstanding.
+- First priority: [#1119](https://github.com/utopia-php/database/issues/1119) — one-condition candidate passed all nine live PostgreSQL contract cases; [upstream follow-up published](https://github.com/utopia-php/database/issues/1119#issuecomment-7686998550). Native regression patches prepared; [native CI](https://github.com/bonjin-app/opensource-contributions/actions/runs/49217801978) started. [PR draft](docs/contributions/utopia-1119-pr-draft.md). PR and review remain outstanding.
 
 ## Local development
 
