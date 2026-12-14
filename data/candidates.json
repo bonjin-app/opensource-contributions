@@ -178,5 +178,14 @@
     "note": "Mechanism analyzed: symlink entries extracted before targets become file symlinks under MSYS winsymlinks:nativestrict; tar exits 0 and failure surfaces later. Linux archive-order check done; Windows reproduction not run. Repo states not taking contributions; draft asks direction first, not posted.",
     "target": "actions/toolkit",
     "checked_on": "2026-12-14"
+  },
+  {
+    "repository": "ramnes/notion-sdk-py",
+    "number": 278,
+    "title": "Port JS SDK cookbook examples",
+    "status": "investigating",
+    "note": "All cookbook examples already ported or covered by open PR #517; no non-overlapping port remains. Prepared a standalone async block-text example instead, verified with stubs/fake API only, no live Notion call. Ask maintainer direction before submitting; draft not posted.",
+    "target": "ramnes/notion-sdk-py",
+    "checked_on": "2026-12-14"
   }
 ]
