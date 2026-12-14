@@ -160,5 +160,14 @@
     "note": "Reproduced locally on hono 4.13.23 and 5.0.2: default/RegExpRouter return 404, Trie/Pattern/Linear return 200. Maintainers confirmed bug; another contributor claimed it and a second asked to contribute. Hono PRs are maintainer-only, external proposals go via issues. Draft kept, not posted; monitor.",
     "target": "honojs/hono",
     "checked_on": "2026-12-14"
+  },
+  {
+    "repository": "drizzle-team/drizzle-orm",
+    "number": 6764,
+    "title": "SQLite pull omits column UNIQUE for precision types",
+    "status": "investigating",
+    "note": "Cause confirmed in code: naive comma split in parseSqliteDdl breaks DECIMAL(10,2) and comma-containing defaults, losing inline UNIQUE; FK parsing also affected. Split logic reproduced in isolation; pull E2E not run. Another contributor claimed it on 2026-12-04 with no PR found yet; ask progress before competing PR. Draft kept, not posted.",
+    "target": "drizzle-team/drizzle-orm",
+    "checked_on": "2026-12-14"
   }
 ]
