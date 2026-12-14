@@ -1,0 +1,35 @@
+name: Appwrite Python documentation reproduction
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'repro/appwrite-python-docs/**'
+      - '.github/workflows/appwrite-python-docs.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'repro/appwrite-python-docs/**'
+      - '.github/workflows/appwrite-python-docs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: repro/appwrite-python-docs
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install pinned Python SDK
+        run: |
+          python3 --version
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check 'appwrite==29.0.0'
+      - name: Fetch pinned upstream documentation
+        run: curl --fail --silent --show-error --location --max-time 30 'https://raw.githubusercontent.com/appwrite/appwrite/9171b643ac2b72b2a20cf16c6d27f25e7bc06d07/apps/console/src/content/docs/products/databases/tablesdb/bulk-operations/index.markdoc' -o upstream.markdoc
+      - name: Execute documentation examples without HTTP requests
+        run: .venv/bin/python probe.py
