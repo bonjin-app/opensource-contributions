@@ -169,5 +169,14 @@
     "note": "Cause confirmed in code: naive comma split in parseSqliteDdl breaks DECIMAL(10,2) and comma-containing defaults, losing inline UNIQUE; FK parsing also affected. Split logic reproduced in isolation; pull E2E not run. Another contributor claimed it on 2026-12-04 with no PR found yet; ask progress before competing PR. Draft kept, not posted.",
     "target": "drizzle-team/drizzle-orm",
     "checked_on": "2026-12-14"
+  },
+  {
+    "repository": "actions/toolkit",
+    "number": 2562,
+    "title": "Windows cache restore turns directory junction into file symlink",
+    "status": "investigating",
+    "note": "Mechanism analyzed: symlink entries extracted before targets become file symlinks under MSYS winsymlinks:nativestrict; tar exits 0 and failure surfaces later. Linux archive-order check done; Windows reproduction not run. Repo states not taking contributions; draft asks direction first, not posted.",
+    "target": "actions/toolkit",
+    "checked_on": "2026-12-14"
   }
 ]
