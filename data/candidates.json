@@ -4,7 +4,7 @@
     "number": 1119,
     "title": "Bulk upsert skips new ID-only rows before required-field validation",
     "status": "upstream issue filed",
-    "note": "Authored by bonjin-app, open on 2026-12-14. Reproduced on Appwrite 2.8.0 + PostgreSQL in two live runs. Candidate correction not verified or merged.",
+    "note": "Issue and verified A/B follow-up published by bonjin-app. Stock 6/9, candidate 9/9 real PostgreSQL contract matches. Native adapter tests, PR and review outstanding.",
     "target": "utopia-php/database",
     "checked_on": "2026-12-14"
   },

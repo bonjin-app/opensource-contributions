@@ -7,3 +7,7 @@ The GitHub Actions workflow provisions a disposable Appwrite **2.8.0** PostgreSQ
 The test uses no production endpoint, repository secrets, customer data, or existing Appwrite project. It is restricted to fresh GitHub-hosted Linux runners, loopback ports, bounded setup/test times and cleanup of that disposable Compose project. Docker tags are version-pinned but not digest-pinned. Only the PostgreSQL adapter is in scope. Realtime live-server testing remains a separate task. Run the workflow through GitHub Actions; do not execute the installer/cleanup on a production Docker host.
 
 Inspect the live workflow's result and logs before claiming an integration pass. Installer/network/fixture failures are inconclusive, not evidence of a database bug. No automatic issue or PR submission is performed.
+
+## Verified A/B outcome
+
+[Run 49208185322](https://github.com/bonjin-app/opensource-contributions/actions/runs/49208185322): baseline 6/9 contract matches, candidate 9/9. Both jobs succeeded under their distinct criteria. [Evidence](../../docs/evidence/2026-12-14-upsert-fix.md) and [upstream follow-up](https://github.com/utopia-php/database/issues/1119#issuecomment-7686998550). The actual source patch was limited to the test container, not deployed to any production server or merged upstream.

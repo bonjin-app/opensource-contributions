@@ -10,7 +10,7 @@ Independent, evidence-based upstream engineering journal by [@bonjin-app](https:
 - Licensed upstream PR closed unmerged: 1.
 - Verified upstream issue filed: [utopia-php/database #1119](https://github.com/utopia-php/database/issues/1119) (open, authored by bonjin-app; not a merge).
 - Tracked issues: 15, including the filed report. Other candidates remain research.
-- First priority: resolve the confirmed ID-only bulk upsert mismatch and validate a focused correction.
+- First priority: [#1119](https://github.com/utopia-php/database/issues/1119) — one-condition candidate passed all nine live PostgreSQL contract cases; [upstream follow-up published](https://github.com/utopia-php/database/issues/1119#issuecomment-7686998550). Native suite, PR and review remain outstanding.
 
 ## Local development
 
@@ -35,6 +35,10 @@ The [published SDK probes](repro/appwrite-sdk/) run the installed Web/Node packa
 ## Live Appwrite / Utopia Database finding
 
 Appwrite 2.8.0 + PostgreSQL: two independent live runs reproduced a new ID-only row being silently skipped on bulk upsert. The expanded suite ran seven isolated cases, with five contract matches and two confirmed mismatches. [Upstream issue #1119](https://github.com/utopia-php/database/issues/1119) · [Live evidence](https://github.com/bonjin-app/opensource-contributions/actions/runs/49207226989) · [Technical analysis](docs/evidence/2026-12-14-live-bulk.md).
+
+## Verified candidate for Utopia Database #1119
+
+[Live A/B evidence](docs/evidence/2026-12-14-upsert-fix.md): stock 6/9 contract matches, candidate 9/9. The same shipped library blob was checked in both variants. [CI run](https://github.com/bonjin-app/opensource-contributions/actions/runs/49208185322) · [Official follow-up](https://github.com/utopia-php/database/issues/1119#issuecomment-7686998550). No upstream patch merge yet.
 
 ## GitHub Pages
 
