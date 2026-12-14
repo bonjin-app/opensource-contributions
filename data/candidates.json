@@ -9,6 +9,15 @@
     "checked_on": "2026-12-14"
   },
   {
+    "repository": "appwrite/appwrite",
+    "number": 17098,
+    "title": "Self-hosted 2.8.0 Developer role gets 401 on Functions runtimes and templates",
+    "status": "upstream issue filed",
+    "note": "Filed by bonjin-app 2026-12-14. Admin and Developer both lack the public scope (only Owner merges member scopes), so catalog endpoints return 401. Role-scope simulation reproduced; full stack E2E not run. Recommended fix: add public to $admins in roles.php. Assignment required before PR; draft prepared, not submitted.",
+    "target": "appwrite/appwrite",
+    "checked_on": "2026-12-14"
+  },
+  {
     "repository": "cloudflare/workers-sdk",
     "number": 17579,
     "title": "Workflows --local cannot find Workflows running in cf dev",
