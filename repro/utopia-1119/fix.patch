@@ -1,0 +1,12 @@
+diff --git a/src/Database/Trait/Documents.php b/src/Database/Trait/Documents.php
+--- a/src/Database/Trait/Documents.php
++++ b/src/Database/Trait/Documents.php
+@@ -2607,7 +2607,7 @@
+                 throw new AuthorizationException($this->authorization->getDescription());
+             }
+ 
+-            if (! $hasChanges) {
++            if (! $hasChanges && ! $old->isEmpty()) {
+                 // If not updating a single attribute and the document is the same as the old one, skip it
+                 unset($documents[$key]);
+ 

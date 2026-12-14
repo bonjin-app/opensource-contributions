@@ -1,0 +1,91 @@
+name: Utopia 1119 native regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'repro/utopia-1119/**'
+      - '.github/workflows/utopia-1119.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: utopia-1119-native
+  cancel-in-progress: false
+jobs:
+  native:
+    if: github.repository == 'bonjin-app/opensource-contributions' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Checkout exact upstream source
+        uses: actions/checkout@v6
+        with:
+          repository: utopia-php/database
+          ref: aae09127cd8ee1f945ed3d827719eb376e8e0e36
+          path: upstream
+          persist-credentials: false
+      - name: Verify source and apply regression tests
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test -z "$(docker ps -aq)"
+          mkdir -p "$GITHUB_WORKSPACE/native-results"
+          cd upstream
+          test "$(git rev-parse HEAD)" = "aae09127cd8ee1f945ed3d827719eb376e8e0e36"
+          test "$(git hash-object src/Database/Trait/Documents.php)" = "f58b01846b6da5e884eaf4a207af7b4ed4389731"
+          test "$(git hash-object tests/e2e/Adapter/Scopes/DocumentTests.php)" = "0d6305b5abbe7944d9837beaf5085dcb6b225b90"
+          git apply --check "$GITHUB_WORKSPACE/repro/utopia-1119/regression-tests.patch"
+          git apply "$GITHUB_WORKSPACE/repro/utopia-1119/regression-tests.patch"
+          git apply --check "$GITHUB_WORKSPACE/repro/utopia-1119/fix.patch"
+          git diff --check
+      - name: Build and start upstream test environment
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          docker compose build tests
+          docker compose --profile postgres --profile mariadb up -d --wait tests redis postgres mariadb
+          docker compose exec -T tests php -v
+          docker compose exec -T tests php -l tests/e2e/Adapter/Scopes/DocumentTests.php
+      - name: Run unchanged library with new regressions
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          for adapter in Postgres MariaDB SQLite; do
+            code=0
+            docker compose exec -T -e XDEBUG_MODE=off tests vendor/bin/phpunit --configuration phpunit.xml --filter 'testUpsertIdOnly(NewRequired|MixedRollback|Default|ExistingNoop)$|testUpsertKeepsStoredRequired$|testUpsertDocumentsNoop$|testUpsertDocumentsNoopStillRequiresPermission$' --log-junit /tmp/baseline-$adapter.xml tests/e2e/Adapter/${adapter}Test.php || code=$?
+            docker compose cp tests:/tmp/baseline-$adapter.xml "$GITHUB_WORKSPACE/native-results/baseline-$adapter.xml"
+            python3 "$GITHUB_WORKSPACE/repro/utopia-1119/verify_junit.py" "$GITHUB_WORKSPACE/native-results/baseline-$adapter.xml" baseline "$code"
+          done
+      - name: Apply exact candidate and run native regression tests
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          git apply --check "$GITHUB_WORKSPACE/repro/utopia-1119/fix.patch"
+          git apply "$GITHUB_WORKSPACE/repro/utopia-1119/fix.patch"
+          git diff --check
+          docker compose exec -T tests php -l src/Database/Trait/Documents.php
+          docker compose exec -T tests php -l tests/e2e/Adapter/Scopes/DocumentTests.php
+          for adapter in Postgres MariaDB SQLite; do
+            code=0
+            docker compose exec -T -e XDEBUG_MODE=off tests vendor/bin/phpunit --configuration phpunit.xml --filter 'testUpsertIdOnly(NewRequired|MixedRollback|Default|ExistingNoop)$|testUpsertKeepsStoredRequired$|testUpsertDocumentsNoop$|testUpsertDocumentsNoopStillRequiresPermission$' --log-junit /tmp/candidate-$adapter.xml tests/e2e/Adapter/${adapter}Test.php || code=$?
+            docker compose cp tests:/tmp/candidate-$adapter.xml "$GITHUB_WORKSPACE/native-results/candidate-$adapter.xml"
+            python3 "$GITHUB_WORKSPACE/repro/utopia-1119/verify_junit.py" "$GITHUB_WORKSPACE/native-results/candidate-$adapter.xml" candidate "$code"
+          done
+      - name: Save exact PHPUnit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: utopia-1119-native-results
+          path: native-results/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Dispose isolated services
+        if: always()
+        working-directory: upstream
+        run: |
+          if [ "$RUNNER_ENVIRONMENT" = github-hosted ] && [ -f docker-compose.yml ]; then
+            docker compose --profile postgres --profile mariadb down -v --remove-orphans
+          fi
