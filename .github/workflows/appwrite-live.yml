@@ -1,0 +1,81 @@
+name: Appwrite live bulk integration
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'repro/appwrite-live/**'
+      - '.github/workflows/appwrite-live.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: appwrite-live-disposable
+  cancel-in-progress: false
+jobs:
+  live:
+    if: github.repository == 'bonjin-app/opensource-contributions' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      APPWRITE_DISPOSABLE_TEST: 'yes'
+      STACK_DIR: ${{ runner.temp }}/appwrite-bulk-repro
+      DO_NOT_TRACK: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Generate fresh Appwrite installation
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_ACTIONS" = true
+          test -z "$(docker ps -aq)"
+          test -z "$(docker volume ls -q)"
+          mkdir -m 700 "$STACK_DIR"
+          touch "$STACK_DIR/.disposable-ci"
+          docker run --rm \
+            -e DO_NOT_TRACK=1 \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v "$STACK_DIR:/usr/src/code/appwrite:rw" \
+            --entrypoint install appwrite/appwrite:2.8.0 \
+            --interactive=N --no-start=true --database=postgresql --domain=localhost \
+            --http-port=127.0.0.1:18080 --https-port=127.0.0.1:18443
+          sudo chown -R "$(id -u):$(id -g)" "$STACK_DIR"
+          test -f "$STACK_DIR/docker-compose.yml"
+          test -f "$STACK_DIR/.env"
+          chmod 600 "$STACK_DIR/.env"
+          # Keep all published application ports on loopback.
+          python3 - <<'PY'
+          import os, pathlib, re
+          p = pathlib.Path(os.environ["STACK_DIR"]) / ".env"
+          s = p.read_text()
+          for key, value in {"_APP_HTTP_PORT":"127.0.0.1:18080","_APP_HTTPS_PORT":"127.0.0.1:18443","_APP_MQTT_PORT":"127.0.0.1:18883","_APP_MQTT_WSS_PORT":"127.0.0.1:18084"}.items():
+              pattern = r"^" + key + r"=.*$"
+              line = key + "=" + value
+              s = re.sub(pattern, lambda _: line, s, flags=re.M) if re.search(pattern,s,re.M) else s.rstrip()+"\n"+line+"\n"
+          p.write_text(s)
+          PY
+          docker compose --project-directory "$STACK_DIR" config --services
+      - name: Start only the required services
+        run: |
+          set -euo pipefail
+          docker compose --project-directory "$STACK_DIR" up -d traefik appwrite appwrite-worker appwrite-realtime clickhouse
+          docker compose --project-directory "$STACK_DIR" ps
+      - name: Run real HTTP contract checks
+        run: python3 repro/appwrite-live/atomicity.py
+      - name: Save redacted contract result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appwrite-live-result
+          path: repro/appwrite-live/result.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Dispose only the fresh test stack
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ "$RUNNER_ENVIRONMENT" = github-hosted ] && [ -f "$STACK_DIR/.disposable-ci" ] && [ -f "$STACK_DIR/docker-compose.yml" ]; then
+            docker compose --project-directory "$STACK_DIR" ps -a
+            docker compose --project-directory "$STACK_DIR" down -v --remove-orphans
+          fi
