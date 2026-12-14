@@ -142,5 +142,14 @@
     "note": "At least 15 overlapping PRs; no duplicate submission.",
     "target": "ollama/ollama",
     "checked_on": "2026-12-12"
+  },
+  {
+    "repository": "actions/toolkit",
+    "number": 2484,
+    "title": "@actions/glob Windows path matching in Rollup ESM bundles",
+    "status": "investigating",
+    "note": "Appears resolved by @actions/glob 0.7.0 per issue comment Windows verification; current main uses glob 0.7.0. Remaining value: Windows bundled regression test or close confirmation. Repo states not taking contributions; ask direction on issue first. Draft prepared, not posted.",
+    "target": "actions/toolkit",
+    "checked_on": "2026-12-14"
   }
 ]
