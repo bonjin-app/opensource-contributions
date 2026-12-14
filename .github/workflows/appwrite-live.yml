@@ -14,10 +14,15 @@ concurrency:
 jobs:
   live:
     if: github.repository == 'bonjin-app/opensource-contributions' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, candidate]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       APPWRITE_DISPOSABLE_TEST: 'yes'
+      PROBE_VARIANT: ${{ matrix.variant }}
       DO_NOT_TRACK: '1'
     steps:
       - uses: actions/checkout@v6
@@ -62,13 +67,33 @@ jobs:
           set -euo pipefail
           docker compose --project-directory "$STACK_DIR" up -d traefik appwrite appwrite-worker appwrite-realtime clickhouse
           docker compose --project-directory "$STACK_DIR" ps
+      - name: Verify shipped library and apply candidate only in the test container
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_ACTIONS" = true
+          test -f "$STACK_DIR/.disposable-ci"
+          container="$(docker compose --project-directory "$STACK_DIR" ps -q appwrite)"
+          test -n "$container"
+          test "$(docker inspect --format '{{.Config.Image}}' "$container")" = appwrite/appwrite:2.8.0
+          vendor=/usr/src/code/vendor/utopia-php/database/src/Database/Trait/Documents.php
+          scratch="$(mktemp -d "$RUNNER_TEMP/utopia-1119.XXXXXX")"
+          docker cp "$container:$vendor" "$scratch/original.php"
+          python3 repro/appwrite-live/apply_candidate.py "$scratch/original.php" "$scratch/checked.php" "$PROBE_VARIANT"
+          if [ "$PROBE_VARIANT" = candidate ]; then
+            docker cp "$scratch/checked.php" "$container:$vendor"
+            docker exec "$container" php -l "$vendor"
+            docker cp "$container:$vendor" "$scratch/verified.php"
+            cmp "$scratch/checked.php" "$scratch/verified.php"
+            docker compose --project-directory "$STACK_DIR" restart appwrite
+          fi
       - name: Run real HTTP contract checks
         run: python3 repro/appwrite-live/atomicity.py
       - name: Save redacted contract result
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: appwrite-live-result
+          name: appwrite-live-result-${{ matrix.variant }}
           path: repro/appwrite-live/result.json
           if-no-files-found: ignore
           retention-days: 14

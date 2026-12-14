@@ -109,7 +109,7 @@ def bootstrap():
     return {"X-Appwrite-Project": project["$id"], "X-Appwrite-Key": key["secret"]}
 
 
-def create_fixture(auth):
+def create_fixture(auth, defaulted=False):
     db, table = uid(), uid()
     expect("database", call("POST", "/tablesdb", auth, {"databaseId": db, "name": "Repro"}), {201})
     table_path = f"/tablesdb/{db}/tables/{table}"
@@ -117,7 +117,8 @@ def create_fixture(auth):
         "tableId": table, "name": "Repro", "rowSecurity": True
     }), {201})
     expect("integer column", call("POST", table_path + "/columns/integer", auth,
-           {"key": "count", "required": True}), {201, 202})
+           ({"key": "count", "required": False, "default": 7} if defaulted else
+            {"key": "count", "required": True})), {201, 202})
     deadline = time.monotonic() + 90
     while time.monotonic() < deadline:
         body, _ = expect("column status", call("GET", table_path + "/columns/count", auth), {200})
@@ -142,24 +143,27 @@ def read_row(path, auth, ident):
 
 
 def run_cases(auth, report):
-    # Each case has its own table. The first observed mismatch must not
-    # contaminate the other cases or make the controls meaningless.
+    # Each case uses a fresh database and table. The contract expectation is
+    # identical in both variants. Known baseline mismatches must match exact
+    # observations, not merely an arbitrary failure.
     cases = [
         ("create_duplicate_existing", "POST", lambda e, n, bad: [
-            {"$id": n, "count": 30}, {"$id": e, "count": 99}], 409, 10, [None]),
+            {"$id": n, "count": 30}, {"$id": e, "count": 99}], 409, 10, [None], None, None, False),
         ("create_missing_required", "POST", lambda e, n, bad: [
-            {"$id": n, "count": 40}, {"$id": bad}], 400, 10, [None, None]),
+            {"$id": n, "count": 40}, {"$id": bad}], 400, 10, [None, None], None, None, False),
         ("upsert_missing_required", "PUT", lambda e, n, bad: [
-            {"$id": e, "count": 99}, {"$id": n, "count": 50}, {"$id": bad}], 400, 10, [None, None]),
-        ("upsert_new_id_only", "PUT", lambda e, n, bad: [{"$id": n}], 400, 10, [None]),
+            {"$id": e, "count": 99}, {"$id": n, "count": 50}, {"$id": bad}], 400, 10, [None, None], None, None, False),
+        ("upsert_new_id_only", "PUT", lambda e, n, bad: [{"$id": n}], 400, 10, [None], None, None, False),
         ("upsert_explicit_wrong_type", "PUT", lambda e, n, bad: [
-            {"$id": e, "count": 99}, {"$id": n, "count": 50}, {"$id": bad, "count": "not-an-integer"}], 400, 10, [None, None]),
-        ("upsert_existing_id_only", "PUT", lambda e, n, bad: [{"$id": e}], 200, 10, []),
+            {"$id": e, "count": 99}, {"$id": n, "count": 50}, {"$id": bad, "count": "not-an-integer"}], 400, 10, [None, None], None, None, False),
+        ("upsert_existing_id_only", "PUT", lambda e, n, bad: [{"$id": e}], 200, 10, [], 0, [], False),
+        ("upsert_existing_same_value", "PUT", lambda e, n, bad: [{"$id": e, "count": 10}], 200, 10, [], 0, [], False),
         ("upsert_valid", "PUT", lambda e, n, bad: [
-            {"$id": e, "count": 99}, {"$id": n, "count": 50}], 200, 99, [50]),
+            {"$id": e, "count": 99}, {"$id": n, "count": 50}], 200, 99, [50], 2, ["existing", "new_1"], False),
+        ("upsert_new_id_only_with_default", "PUT", lambda e, n, bad: [{"$id": n}], 200, 10, [7], 1, ["new_1"], True),
     ]
-    for name, method, rows, expected, expected_existing, expected_new in cases:
-        path = create_fixture(auth)
+    for name, method, rows, expected, expected_existing, expected_new, total, labels_expected, defaulted in cases:
+        path = create_fixture(auth, defaulted=defaulted)
         existing, control = uid(), uid()
         baseline = [{"$id": existing, "count": 10}, {"$id": control, "count": 20}]
         expect("positive control bulk create", call("POST", path, auth, {"rows": baseline}), {201})
@@ -173,29 +177,63 @@ def run_cases(auth, report):
         observed = [read_row(path, auth, ident) for ident in new_ids]
         original = read_row(path, auth, existing)
         control_value = read_row(path, auth, control)
-        # Expose only synthetic labels and numeric counts, not actual IDs or credentials.
         labels = {existing: "existing", **{ident: "new_" + str(i + 1) for i, ident in enumerate(new_ids)}}
         returned = body.get("rows")
         returned_labels = ([labels.get(row.get("$id"), "unexpected") for row in returned]
                            if isinstance(returned, list) else None)
         status_ok = code == expected if expected >= 400 else code in {200, 201}
+        error_expected = "row_already_exists" if expected == 409 else "row_invalid_structure" if expected == 400 else None
         result = {"case": name, "http_status": code, "expected_status": expected,
                   "error_type": body.get("type"), "response_total": body.get("total"),
                   "response_rows": returned_labels, "new_rows": observed,
                   "existing_value": original, "control_value": control_value}
-        result["contract_observed"] = (status_ok and observed == expected_new
-                                       and original == expected_existing and control_value == 20)
+        result["contract_observed"] = (
+            status_ok and body.get("type") == error_expected and observed == expected_new
+            and original == expected_existing and control_value == 20
+            and body.get("total") == total
+            and (sorted(returned_labels) if returned_labels is not None else None)
+                == (sorted(labels_expected) if labels_expected is not None else None)
+        )
         report["cases"].append(result)
         print(json.dumps(result), flush=True)
-    report["status"] = ("passed" if all(r["contract_observed"] for r in report["cases"])
-                        else "contract_mismatch")
-    if report["status"] != "passed":
-        raise RuntimeError("Documented contract mismatch; see independent case results")
+
+    bad = {r["case"]: r for r in report["cases"] if not r["contract_observed"]}
+    report["contract_matches"] = len(cases) - len(bad)
+    report["contract_mismatches"] = sorted(bad)
+    if report["variant"] == "baseline":
+        expected_bad = {
+            "upsert_missing_required": (200, 2, ["existing", "new_1"], [50, None], 99),
+            "upsert_new_id_only": (200, 0, [], [None], 10),
+            "upsert_new_id_only_with_default": (200, 0, [], [None], 10),
+        }
+        def fingerprint(row):
+            return (row["http_status"], row["response_total"], sorted(row["response_rows"] or []),
+                    row["new_rows"], row["existing_value"])
+        if set(bad) == set(expected_bad) and all(
+            fingerprint(bad[name]) == expected
+            and bad[name]["error_type"] is None and bad[name]["control_value"] == 20
+            and bad[name]["response_rows"] is not None
+            for name, expected in expected_bad.items()
+        ):
+            report["status"] = "known_regression_reproduced"
+            print("Baseline: exact regression signatures reproduced; contract is NOT passing.", flush=True)
+            return
+        report["status"] = "unexpected_baseline"
+        raise RuntimeError("Baseline did not match the exact known signatures")
+    if bad:
+        report["status"] = "contract_mismatch"
+        raise RuntimeError("Candidate did not satisfy the complete contract")
+    report["status"] = "candidate_contract_passed"
+    print("Candidate: all contract cases passed.", flush=True)
 
 
 def main():
     guard()
-    report = {"version": None, "adapter": "postgresql", "status": "incomplete", "cases": []}
+    variant = os.environ.get("PROBE_VARIANT")
+    if variant not in {"baseline", "candidate"}:
+        raise RuntimeError("Explicit baseline or candidate variant required")
+    report = {"version": None, "adapter": "postgresql", "variant": variant,
+              "status": "incomplete", "cases": []}
     try:
         report["version"] = wait_ready()
         auth = bootstrap()
