@@ -18,12 +18,13 @@ jobs:
     timeout-minutes: 25
     env:
       APPWRITE_DISPOSABLE_TEST: 'yes'
-      STACK_DIR: ${{ runner.temp }}/appwrite-bulk-repro
       DO_NOT_TRACK: '1'
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Establish disposable stack path
+        run: echo "STACK_DIR=$RUNNER_TEMP/appwrite-bulk-repro" >> "$GITHUB_ENV"
       - name: Generate fresh Appwrite installation
         run: |
           set -euo pipefail
@@ -75,7 +76,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          if [ "$RUNNER_ENVIRONMENT" = github-hosted ] && [ -f "$STACK_DIR/.disposable-ci" ] && [ -f "$STACK_DIR/docker-compose.yml" ]; then
+          if [ "$RUNNER_ENVIRONMENT" = github-hosted ] && [ -n "${STACK_DIR:-}" ] && [ "$STACK_DIR" = "$RUNNER_TEMP/appwrite-bulk-repro" ] && [ -f "$STACK_DIR/.disposable-ci" ] && [ -f "$STACK_DIR/docker-compose.yml" ]; then
             docker compose --project-directory "$STACK_DIR" ps -a
             docker compose --project-directory "$STACK_DIR" down -v --remove-orphans
           fi
