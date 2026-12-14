@@ -4,7 +4,7 @@
     "number": 1119,
     "title": "Bulk upsert skips new ID-only rows before required-field validation",
     "status": "upstream issue filed",
-    "note": "Issue and verified A/B follow-up published by bonjin-app. Stock 6/9, candidate 9/9 real PostgreSQL contract matches. Native adapter tests, PR and review outstanding.",
+    "note": "Issue and verified A/B follow-up published by bonjin-app. Stock 6/9, candidate 9/9 real PostgreSQL contract matches. Native adapter tests, PR and review outstanding. Fork created 2026-12-14: https://github.com/bonjin-app/database. Branch push pending repository selection for write access.",
     "target": "utopia-php/database",
     "checked_on": "2026-12-14"
   },
@@ -13,7 +13,7 @@
     "number": 17579,
     "title": "Workflows --local cannot find Workflows running in cf dev",
     "status": "investigating",
-    "note": "Storage-scope mismatch confirmed by maintainer; peer-filter logic reproduced in isolation, full E2E not run. Vouch gate: discuss direction on issue before PR. Draft comment prepared, not posted.",
+    "note": "Storage-scope mismatch confirmed by maintainer; peer-filter logic reproduced in isolation, full E2E not run. Vouch gate: discuss direction on issue before PR. Draft comment prepared, not posted. Comment posted 2026-12-14: https://github.com/cloudflare/workers-sdk/issues/17579#issuecomment-7690263027",
     "target": "cloudflare/workers-sdk",
     "checked_on": "2026-12-14"
   },
@@ -148,7 +148,7 @@
     "number": 2484,
     "title": "@actions/glob Windows path matching in Rollup ESM bundles",
     "status": "investigating",
-    "note": "Appears resolved by @actions/glob 0.7.0 per issue comment Windows verification; current main uses glob 0.7.0. Remaining value: Windows bundled regression test or close confirmation. Repo states not taking contributions; ask direction on issue first. Draft prepared, not posted.",
+    "note": "Appears resolved by @actions/glob 0.7.0 per issue comment Windows verification; current main uses glob 0.7.0. Remaining value: Windows bundled regression test or close confirmation. Repo states not taking contributions; ask direction on issue first. Draft prepared, not posted. Comment posted 2026-12-14: https://github.com/actions/toolkit/issues/2484#issuecomment-7690271889",
     "target": "actions/toolkit",
     "checked_on": "2026-12-14"
   },
@@ -166,7 +166,7 @@
     "number": 6764,
     "title": "SQLite pull omits column UNIQUE for precision types",
     "status": "investigating",
-    "note": "Cause confirmed in code: naive comma split in parseSqliteDdl breaks DECIMAL(10,2) and comma-containing defaults, losing inline UNIQUE; FK parsing also affected. Split logic reproduced in isolation; pull E2E not run. Another contributor claimed it on 2026-12-04 with no PR found yet; ask progress before competing PR. Draft kept, not posted.",
+    "note": "Cause confirmed in code: naive comma split in parseSqliteDdl breaks DECIMAL(10,2) and comma-containing defaults, losing inline UNIQUE; FK parsing also affected. Split logic reproduced in isolation; pull E2E not run. Another contributor claimed it on 2026-12-04 with no PR found yet; ask progress before competing PR. Draft kept, not posted. Comment posted 2026-12-14: https://github.com/drizzle-team/drizzle-orm/issues/6764#issuecomment-7690287065",
     "target": "drizzle-team/drizzle-orm",
     "checked_on": "2026-12-14"
   },
@@ -175,7 +175,7 @@
     "number": 2562,
     "title": "Windows cache restore turns directory junction into file symlink",
     "status": "investigating",
-    "note": "Mechanism analyzed: symlink entries extracted before targets become file symlinks under MSYS winsymlinks:nativestrict; tar exits 0 and failure surfaces later. Linux archive-order check done; Windows reproduction not run. Repo states not taking contributions; draft asks direction first, not posted.",
+    "note": "Mechanism analyzed: symlink entries extracted before targets become file symlinks under MSYS winsymlinks:nativestrict; tar exits 0 and failure surfaces later. Linux archive-order check done; Windows reproduction not run. Repo states not taking contributions; draft asks direction first, not posted. Comment posted 2026-12-14: https://github.com/actions/toolkit/issues/2562#issuecomment-7690292691",
     "target": "actions/toolkit",
     "checked_on": "2026-12-14"
   },
@@ -184,7 +184,7 @@
     "number": 278,
     "title": "Port JS SDK cookbook examples",
     "status": "investigating",
-    "note": "All cookbook examples already ported or covered by open PR #517; no non-overlapping port remains. Prepared a standalone async block-text example instead, verified with stubs/fake API only, no live Notion call. Ask maintainer direction before submitting; draft not posted.",
+    "note": "All cookbook examples already ported or covered by open PR #517; no non-overlapping port remains. Prepared a standalone async block-text example instead, verified with stubs/fake API only, no live Notion call. Ask maintainer direction before submitting; draft not posted. Comment posted 2026-12-14: https://github.com/ramnes/notion-sdk-py/issues/278#issuecomment-7690279926",
     "target": "ramnes/notion-sdk-py",
     "checked_on": "2026-12-14"
   }
