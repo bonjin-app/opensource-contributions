@@ -151,5 +151,14 @@
     "note": "Appears resolved by @actions/glob 0.7.0 per issue comment Windows verification; current main uses glob 0.7.0. Remaining value: Windows bundled regression test or close confirmation. Repo states not taking contributions; ask direction on issue first. Draft prepared, not posted.",
     "target": "actions/toolkit",
     "checked_on": "2026-12-14"
+  },
+  {
+    "repository": "honojs/hono",
+    "number": 5701,
+    "title": "Greedy regex param swallows later route in RegExpRouter",
+    "status": "investigating",
+    "note": "Reproduced locally on hono 4.13.23 and 5.0.2: default/RegExpRouter return 404, Trie/Pattern/Linear return 200. Maintainers confirmed bug; another contributor claimed it and a second asked to contribute. Hono PRs are maintainer-only, external proposals go via issues. Draft kept, not posted; monitor.",
+    "target": "honojs/hono",
+    "checked_on": "2026-12-14"
   }
 ]
