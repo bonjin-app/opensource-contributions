@@ -1,6 +1,6 @@
 # Appwrite Web SDK #177 — first contribution
 
-Status: **source-verified, reply prepared; not published**. Checked 2026-12-12. External comment creation returned HTTP 403 even after this personal portfolio was connected.
+Status: **published SDKs verified in CI, reply prepared; not published**. Checked 2026-12-14. External comment creation returned HTTP 403 again after the real SDK verification. No upstream comment was posted.
 
 Issue: https://github.com/appwrite/sdk-for-web/issues/177
 
@@ -11,14 +11,16 @@ Issue: https://github.com/appwrite/sdk-for-web/issues/177
 - [Node SDK](https://github.com/appwrite/sdk-for-node/blob/main/src/services/tables-db.ts#L11049): `upsertRows()`.
 - [Server route](https://github.com/appwrite/appwrite/blob/main/src/Appwrite/Platform/Modules/Databases/Http/TablesDB/Tables/Rows/Bulk/Upsert.php): SDK metadata restricts access to ADMIN/KEY.
 
-No live server test was run for this reply. This is a usage clarification, not a code fix or merged PR.
+On 2026-12-14, Node 24.22.3 executed [the published SDK probes](https://github.com/bonjin-app/opensource-contributions/actions/runs/49193930310) successfully (2/2 tests). The #177 probe verifies both SDKs expose the singular method and only the server SDK exposes the bulk methods. No live server test was run. This is a usage clarification, not a code fix or merged PR.
 
 ## Proposed reply (human review before posting)
 
-`upsertRows()` is intentionally unavailable in the Web SDK. The [bulk operations guide](https://appwrite.io/docs/products/databases/tablesdb/bulk-operations) explains that bulk writes are restricted to server-side SDKs.
+[Copy-ready reply](appwrite-177-reply.md)
 
-The Web SDK exposes `upsertRow()` (singular), while `node-appwrite` exposes both `upsertRow()` and `upsertRows()`.
+After reviewing the content, the account owner may use the normal GitHub UI or authenticated CLI:
 
-For bulk writes, use a trusted backend or an Appwrite Function with `node-appwrite`. Authenticate the caller, authorize the requested rows, validate and rate-limit input, and keep the API key server-side. For individual client writes, use `upsertRow()` under the user's normal permissions; multiple separate calls do not provide an atomic bulk operation.
+```sh
+gh issue comment 177 --repo appwrite/sdk-for-web --body-file docs/contributions/appwrite-177-reply.md
+```
 
-I checked the SDK source and documentation with AI assistance, but have not tested a live Appwrite instance.
+Check that no equivalent answer has appeared since the last review before posting. Do not run this automatically.

@@ -4,18 +4,18 @@
     "number": 177,
     "title": "Bulk upsert is unavailable in Web SDK",
     "status": "ready for human submission",
-    "note": "Verified server-only API; comment attempt returned 403; no comment published.",
+    "note": "Published Web 30.1.0 / Node 33.0.0 API probe passed on GitHub Actions (2026-12-14); external reply attempt returned 403. Not posted.",
     "target": "appwrite/appwrite",
-    "checked_on": "2026-12-12"
+    "checked_on": "2026-12-14"
   },
   {
     "repository": "appwrite/sdk-for-web",
     "number": 197,
     "title": "Subscription acknowledgement on initial connect and reconnect",
     "status": "investigating",
-    "note": "Pinned SDK methods omit subscribe acknowledgement handling; local mock evidence only. Direct PR #198 closed unmerged.",
+    "note": "Released Web SDK 30.1.0 mock-WebSocket probe passed: registration timing on open/reconnect reproduced. Live server test and maintainer approval outstanding.",
     "target": "appwrite/sdk-generator",
-    "checked_on": "2026-12-12"
+    "checked_on": "2026-12-14"
   },
   {
     "repository": "appwrite/sdk-for-react-native",

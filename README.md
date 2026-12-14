@@ -9,7 +9,7 @@ Independent, evidence-based upstream engineering journal by [@bonjin-app](https:
 - Verified historical public merge: 1 (license not identified; not counted as an OSS merge).
 - Licensed upstream PR closed unmerged: 1.
 - Tracked issue candidates: 14. These are research, not completed upstream contributions.
-- First priority: Appwrite Web SDK issue #177; reply prepared, external posting denied by GitHub integration (403).
+- First priority: Appwrite Web SDK issue #177; published SDK API probe passed, reply prepared, external posting denied by GitHub integration (403).
 
 ## Local development
 
@@ -25,7 +25,7 @@ Run `python3 scripts/portfolio.py refresh` to verify only explicitly enrolled pu
 
 ## Appwrite SDK reproduction
 
-The [published SDK probes](repro/appwrite-sdk/) run the installed Web/Node packages in CI. They distinguish API availability and mock-socket timing from live-server verification. No production credentials or upstream writes are used.
+The [published SDK probes](repro/appwrite-sdk/) run the installed Web/Node packages in CI. They distinguish API availability and mock-socket timing from live-server verification. No production credentials or upstream writes are used. [2026-12-14 verified run (2/2)](https://github.com/bonjin-app/opensource-contributions/actions/runs/49193930310).
 
 ## GitHub Pages
 
