@@ -1,1 +1,3 @@
-.venv/\nupstream.markdoc\n__pycache__/\n
+.venv/
+upstream.markdoc
+__pycache__/

@@ -27,6 +27,10 @@ Run `python3 scripts/portfolio.py refresh` to verify only explicitly enrolled pu
 
 The [published SDK probes](repro/appwrite-sdk/) run the installed Web/Node packages in CI. They distinguish API availability and mock-socket timing from live-server verification. No production credentials or upstream writes are used. [2026-12-14 verified run (2/2)](https://github.com/bonjin-app/opensource-contributions/actions/runs/49193930310).
 
+## Additional verified Appwrite finding
+
+[Python bulk-operation documentation examples](docs/contributions/appwrite-python-bulk-examples.md): four original examples raise NameError; all five examples with proposed corrections reach the intercepted HTTP boundary using the real Python SDK 29.0.0. [6/6 tests passed](https://github.com/bonjin-app/opensource-contributions/actions/runs/49194767559). External issue creation denied (403), not submitted.
+
 ## GitHub Pages
 
 Choose **Settings → Pages → Source: GitHub Actions** once, then run **Actions → Publish portfolio**. The workflow checks, refreshes and builds the site; daily refresh does not write back to main. No API key reaches the browser. GitHub administrators must enable Pages; this repository does not claim a deployment until a successful run is verified. While disabled, the workflow still refreshes evidence and saves a downloadable static preview artifact; actual deployment is skipped explicitly.

@@ -3,7 +3,6 @@
 Only reviewed, blob-hash-pinned code is executed; the SDK HTTP boundary is
 replaced by a sentinel so no Appwrite network requests or real writes occur.
 """
-import argparse
 import hashlib
 import importlib.metadata
 import json
