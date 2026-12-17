@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오픈소스 기여 기록 · bonjin-app</title>
+<meta name="description" content="bonjin-app(UULab)의 오픈소스 기여 기록 — 머지된 PR, 리뷰 대기 중인 PR, 보류 중인 초안 정리">
+<style>
+  :root{
+    --bg:#f6f7f9; --surface:#ffffff; --surface-2:#eef0f4;
+    --text:#16181d; --muted:#5b6270; --border:#e2e5ec;
+    --accent:#6d4aff; --accent-soft:#efeaff;
+    --merged:#7c3aed; --merged-bg:#f1eaff;
+    --open:#1a7f37; --open-bg:#e6f4ea;
+    --closed:#b42318; --closed-bg:#fdecea;
+    --held:#9a6700; --held-bg:#fff4d6;
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px -12px rgba(16,24,40,.18);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d0f14; --surface:#161a22; --surface-2:#1e232e;
+      --text:#eceef3; --muted:#9aa3b2; --border:#262c38;
+      --accent:#a78bfa; --accent-soft:#241b45;
+      --merged:#c4b5fd; --merged-bg:#2a1e52;
+      --open:#4ade80; --open-bg:#123524;
+      --closed:#fca5a5; --closed-bg:#451a1a;
+      --held:#fbbf24; --held-bg:#3d2f08;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.6);
+    }
+  }
+  html[data-theme="light"]{
+    --bg:#f6f7f9; --surface:#ffffff; --surface-2:#eef0f4;
+    --text:#16181d; --muted:#5b6270; --border:#e2e5ec;
+    --accent:#6d4aff; --accent-soft:#efeaff;
+    --merged:#7c3aed; --merged-bg:#f1eaff;
+    --open:#1a7f37; --open-bg:#e6f4ea;
+    --closed:#b42318; --closed-bg:#fdecea;
+    --held:#9a6700; --held-bg:#fff4d6;
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px -12px rgba(16,24,40,.18);
+  }
+  html[data-theme="dark"]{
+    --bg:#0d0f14; --surface:#161a22; --surface-2:#1e232e;
+    --text:#eceef3; --muted:#9aa3b2; --border:#262c38;
+    --accent:#a78bfa; --accent-soft:#241b45;
+    --merged:#c4b5fd; --merged-bg:#2a1e52;
+    --open:#4ade80; --open-bg:#123524;
+    --closed:#fca5a5; --closed-bg:#451a1a;
+    --held:#fbbf24; --held-bg:#3d2f08;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.6);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px 72px}
+
+  header.hero{
+    position:relative; overflow:hidden;
+    background:linear-gradient(135deg,#3b1d8f 0%,#6d4aff 55%,#0ea5a4 130%);
+    color:#fff; padding:64px 20px 56px; text-align:center;
+  }
+  header.hero::after{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(600px 240px at 50% -40px,rgba(255,255,255,.28),transparent 70%);
+    pointer-events:none;
+  }
+  .hero .eyebrow{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0 0 10px}
+  .hero h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.2;margin:0 0 14px;font-weight:800}
+  .hero p.lead{max-width:620px;margin:0 auto;opacity:.94;font-size:1.02rem}
+  .hero .who{margin-top:20px;font-size:.92rem;opacity:.9}
+  .hero .who a{font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.55)}
+  #themeToggle{
+    position:absolute; top:16px; right:16px; z-index:2;
+    background:rgba(255,255,255,.16); color:#fff; border:1px solid rgba(255,255,255,.35);
+    border-radius:999px; padding:6px 14px; font-size:.85rem; cursor:pointer;
+  }
+  #themeToggle:hover{background:rgba(255,255,255,.28)}
+
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+    margin:-34px auto 8px; position:relative; z-index:1;
+  }
+  .stat{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:20px 12px; text-align:center;
+  }
+  .stat .num{font-size:2rem;font-weight:800;line-height:1.1}
+  .stat .num.merged{color:var(--merged)}
+  .stat .num.open{color:var(--open)}
+  .stat .label{color:var(--muted);font-size:.88rem;margin-top:4px}
+
+  section{margin-top:52px}
+  h2{font-size:1.45rem;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+  h2 .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .dot.merged{background:var(--merged)} .dot.open{background:var(--open)} .dot.held{background:var(--held)}
+  .section-desc{color:var(--muted);margin:0 0 20px;font-size:.96rem}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:22px; display:flex; flex-direction:column; gap:10px;
+    transition:transform .15s ease,border-color .15s ease;
+  }
+  .card:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .card.featured{border-top:4px solid var(--merged)}
+  .card .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .repo{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem;color:var(--muted);word-break:break-all}
+  .badge{
+    flex:none; font-size:.78rem; font-weight:700; padding:3px 11px; border-radius:999px;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .badge.merged{background:var(--merged-bg);color:var(--merged)}
+  .badge.open{background:var(--open-bg);color:var(--open)}
+  .badge.closed{background:var(--closed-bg);color:var(--closed)}
+  .badge.held{background:var(--held-bg);color:var(--held)}
+  .card h3{margin:0;font-size:1.08rem;line-height:1.45}
+  .card h3 a{text-decoration:none}
+  .card h3 a:hover{color:var(--accent);text-decoration:underline}
+  .card p{margin:0;color:var(--muted);font-size:.94rem;flex:1}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+  .meta a{color:var(--accent);font-weight:600;text-decoration:none}
+  .meta a:hover{text-decoration:underline}
+
+  .list{display:flex;flex-direction:column;gap:12px}
+  .row{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:18px 22px;
+    display:flex; gap:16px; align-items:flex-start; justify-content:space-between;
+    transition:border-color .15s ease;
+  }
+  .row:hover{border-color:var(--accent)}
+  .row .main{min-width:0}
+  .row h3{margin:2px 0 4px;font-size:1rem;line-height:1.45}
+  .row h3 a{text-decoration:none}
+  .row h3 a:hover{color:var(--accent);text-decoration:underline}
+  .row p{margin:0;color:var(--muted);font-size:.92rem}
+  .row .side{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .row .date{font-size:.83rem;color:var(--muted);white-space:nowrap}
+
+  .process{
+    background:var(--accent-soft); border:1px solid var(--border); border-radius:var(--radius);
+    padding:24px; margin-top:52px;
+  }
+  .process h2{font-size:1.2rem}
+  .process ol{margin:10px 0 0;padding-left:22px;color:var(--muted);font-size:.95rem}
+  .process li{margin:4px 0}
+  .process strong{color:var(--text)}
+
+  footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:.88rem;text-align:center}
+  footer a{color:var(--accent);text-decoration:none;font-weight:600}
+  footer a:hover{text-decoration:underline}
+
+  @media (max-width:720px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:1fr}
+    .row{flex-direction:column}
+    .row .side{flex-direction:row;align-items:center}
+    header.hero{padding:52px 18px 48px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <button id="themeToggle" type="button" aria-label="다크/라이트 테마 전환">🌙 다크</button>
+  <p class="eyebrow">Open Source Contributions</p>
+  <h1>오픈소스 기여 기록</h1>
+  <p class="lead">실제로 사용하는 프로젝트의 버그를 재현하고, 테스트로 검증한 뒤, 중복 없는 PR로 제출하는 기록입니다. 모든 제출에는 AI 보조 사용을 공개합니다.</p>
+  <p class="who"><a href="https://github.com/bonjin-app">bonjin-app</a> · UULab</p>
+</header>
+
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat"><div class="num merged">2</div><div class="label">머지된 PR</div></div>
+    <div class="stat"><div class="num open">6</div><div class="label">리뷰 대기 중</div></div>
+    <div class="stat"><div class="num">9</div><div class="label">제출한 PR</div></div>
+    <div class="stat"><div class="num">7</div><div class="label">기여한 레포</div></div>
+  </div>
+
+  <section id="merged">
+    <h2><span class="dot merged"></span>머지된 기여</h2>
+    <p class="section-desc">메인테이너 리뷰를 거쳐 upstream에 반영된 수정입니다.</p>
+    <div class="grid">
+
+      <article class="card featured">
+        <div class="top">
+          <span class="repo">ramnes/notion-sdk-py</span>
+          <span class="badge merged">머지됨</span>
+        </div>
+        <h3><a href="https://github.com/ramnes/notion-sdk-py/pull/527">요청 경로의 <code>?</code>·<code>#</code> 문자 인코딩 수정 (#527)</a></h3>
+        <p>API 요청 경로에 원문 <code>?</code>나 <code>#</code>가 들어가면 쿼리·프래그먼트로 잘려 나가던 문제를 JS SDK 동작에 맞춰 수정했습니다. 메인테이너가 방향을 짚어줘 후속 커밋으로 맞춘 뒤 머지됐습니다.</p>
+        <div class="meta">
+          <span>제출 2026-12-15</span>
+          <span>머지 2026-12-16</span>
+          <a href="https://github.com/ramnes/notion-sdk-py/pull/527">PR 보기 →</a>
+        </div>
+      </article>
+
+      <article class="card featured">
+        <div class="top">
+          <span class="repo">appwrite/appwrite</span>
+          <span class="badge merged">머지됨</span>
+        </div>
+        <h3><a href="https://github.com/appwrite/appwrite/pull/17132">TablesDB 대량 작업 Python 예제의 NameError 수정 (#17132)</a></h3>
+        <p>공식 문서의 Python 예제 코드를 그대로 실행하면 정의되지 않은 변수 때문에 NameError가 나던 버그를 고쳤습니다. 첫 번째 머지입니다.</p>
+        <div class="meta">
+          <span>제출 2026-12-15</span>
+          <span>머지 2026-12-15</span>
+          <a href="https://github.com/appwrite/appwrite/pull/17132">PR 보기 →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="open">
+    <h2><span class="dot open"></span>제출 · 리뷰 대기 중</h2>
+    <p class="section-desc">중복 PR이 없는지 확인하고, 재현과 테스트를 마친 뒤 제출한 PR입니다. 메인테이너 리뷰를 기다리고 있습니다.</p>
+    <div class="list">
+
+      <article class="row">
+        <div class="main">
+          <span class="repo">utopia-php/database</span>
+          <h3><a href="https://github.com/utopia-php/database/pull/1123">bulk upsert가 ID만 있는 새 행을 조용히 건너뛰던 문제 수정 (#1123)</a></h3>
+          <p>변경 없음으로 판단해 건너뛰는 조건을 기존 문서에만 적용하고 회귀 테스트 4건을 추가했습니다.</p>
+        </div>
+        <div class="side"><span class="badge open">리뷰 대기</span><span class="date">2026-12-15 제출</span></div>
+      </article>
+
+      <article class="row">
+        <div class="main">
+          <span class="repo">appwrite/appwrite</span>
+          <h3><a href="https://github.com/appwrite/appwrite/pull/17180">Discord Go 템플릿 셋업 빌드 명령 수정 (#17180)</a></h3>
+          <p>Go 템플릿 셋업이 실행되지 않던 빌드 명령을 <code>go run cli/setup.go</code>로 바로잡았습니다.</p>
+        </div>
+        <div class="side"><span class="badge open">리뷰 대기</span><span class="date">2026-12-15 제출</span></div>
+      </article>
+
+      <article class="row">
+        <div class="main">
+          <span class="repo">appwrite/templates</span>
+          <h3><a href="https://github.com/appwrite/templates/pull/532">Go Discord 셋업의 HTTP 상태 코드 검사 추가 (#532)</a></h3>
+          <p>Discord가 요청을 거부해도 성공으로 보고하던 셋업 스크립트에 비정상(2xx 아님) 응답 검사를 넣었습니다. 위 #17180 리뷰에서 나온 지적의 후속 수정입니다.</p>
+        </div>
+        <div class="side"><span class="badge open">리뷰 대기</span><span class="date">2026-12-16 제출</span></div>
+      </article>
+
+      <article class="row">
+        <div class="main">
+          <span class="repo">appwrite/sdk-generator</span>
+          <h3><a href="https://github.com/appwrite/sdk-generator/pull/2314">Flutter 쿠키 저장 오류가 삼켜지던 문제 수정 (#2314)</a></h3>
+          <p>생성되는 Flutter SDK 템플릿에서 쿠키 저장 실패가 조용히 무시되던 것을 오류 전파로 바꾸고 회귀 테스트 템플릿을 추가했습니다.</p>
+        </div>
+        <div class="side"><span class="badge open">리뷰 대기</span><span class="date">2026-12-16 제출</span></div>
+      </article>
+
+      <article class="row">
+        <div class="main">
+          <span class="repo">cloudflare/cloudflare-python</span>
+          <h3><a href="https://github.com/cloudflare/cloudflare-python/pull/2761">커서 페이지네이션 <code>next_cursor</code> 처리 수정 (#2761)</a></h3>
+          <p><code>result_info.next_cursor</code>를 읽지 못해 다음 페이지를 가져오지 못하던 문제를 수정했습니다. 관련 테스트 315건 통과.</p>
+        </div>
+        <div class="side"><span class="badge open">리뷰 대기</span><span class="date">2026-12-15 제출</span></div>
+      </article>
+
+      <article class="row">
+        <div class="main">
+          <span class="repo">actions/github-script</span>
+          <h3><a href="https://github.com/actions/github-script/pull/734">재시도 제외 상태 코드 처리 수정 (#734)</a></h3>
+          <p>재시도하면 안 되는 상태 코드까지 재시도하던 동작을 바로잡고 테스트 35건을 통과시켰습니다.</p>
+        </div>
+        <div class="side"><span class="badge open">리뷰 대기</span><span class="date">2026-12-15 제출</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="held">
+    <h2><span class="dot held"></span>닫힘 · 보류 중인 초안</h2>
+    <p class="section-desc">방향이 맞지 않아 닫힌 PR과, 레포 규칙 때문에 제출을 기다리는 초안입니다. 이유를 기록해 같은 실수를 반복하지 않습니다.</p>
+    <div class="list">
+
+      <article class="row">
+        <div class="main">
+          <span class="repo">ramnes/notion-sdk-py</span>
+          <h3><a href="https://github.com/ramnes/notion-sdk-py/pull/529">people 속성의 permission group 헬퍼 추가 (#529)</a></h3>
+          <p>JS SDK에 없는 기능은 Python SDK에도 넣지 않는다는 메인테이너 원칙(JS parity)으로 닫혔습니다. 테스트 218건은 통과했지만 방향이 맞지 않았던 사례입니다.</p>
+        </div>
+        <div class="side"><span class="badge closed">닫힘</span><span class="date">2026-12-16 제출</span></div>
+      </article>
+
+      <article class="row">
+        <div class="main">
+          <span class="repo">pallets/click</span>
+          <h3><a href="https://github.com/pallets/click/compare/main...bonjin-app:click:fix-3914-show-envvar-auto-prefix-error-hint?expand=1">show_envvar 자동 접두사 오류 힌트 개선 (#3914 초안)</a></h3>
+          <p>재현·수정·테스트(778건 통과)까지 마쳤지만 PR 생성이 협업자 전용이라 브랜치만 준비해 둔 상태입니다.</p>
+        </div>
+        <div class="side"><span class="badge held">보류</span><span class="date">협업자 전용</span></div>
+      </article>
+
+      <article class="row">
+        <div class="main">
+          <span class="repo">expo/expo</span>
+          <h3>이슈 #55083 수정 초안</h3>
+          <p>Expo 기여 정책상 사람이 직접 작성·제출해야 해서 초안만 준비해 두었습니다.</p>
+        </div>
+        <div class="side"><span class="badge held">보류</span><span class="date">사람 제출 필요</span></div>
+      </article>
+
+      <article class="row">
+        <div class="main">
+          <span class="repo">flutter/packages (pigeon)</span>
+          <h3>이슈 #198308 수정 초안</h3>
+          <p>Google CLA 서명이 필요해 초안 단계에서 보류 중입니다.</p>
+        </div>
+        <div class="side"><span class="badge held">보류</span><span class="date">CLA 서명 필요</span></div>
+      </article>
+
+      <article class="row">
+        <div class="main">
+          <span class="repo">facebook/react · react-native</span>
+          <h3>후보 탐색 중</h3>
+          <p>중복 없는 적합한 후보를 아직 찾지 못했고, 제출에는 Meta CLA 서명이 필요합니다.</p>
+        </div>
+        <div class="side"><span class="badge held">보류</span><span class="date">CLA 서명 필요</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <div class="process">
+    <h2>기여 방식</h2>
+    <ol>
+      <li><strong>후보 선정</strong> — 실제로 사용하는 프로젝트의 실제 이슈에서 고릅니다.</li>
+      <li><strong>중복·규칙 확인</strong> — 이미 있는 PR, 기여 가이드, CLA, 생성 파일 여부를 먼저 봅니다.</li>
+      <li><strong>재현 먼저</strong> — 실패하는 테스트로 버그를 재현한 뒤 최소 범위로 수정합니다.</li>
+      <li><strong>검증 후 제출</strong> — 관련 테스트를 돌리고, AI 보조 사용을 공개해 PR을 올립니다.</li>
+      <li><strong>기록</strong> — 결과와 배운 점을 이 레포에 남깁니다.</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>기록 레포: <a href="https://github.com/bonjin-app/opensource-contributions">bonjin-app/opensource-contributions</a> · 마지막 업데이트 2026-12-17</p>
+  </footer>
+
+</div>
+
+<script>
+  (function(){
+    var btn = document.getElementById('themeToggle');
+    var root = document.documentElement;
+    function isDark(){
+      if (root.dataset.theme) return root.dataset.theme === 'dark';
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    function render(){ btn.textContent = isDark() ? '☀️ 라이트' : '🌙 다크'; }
+    btn.addEventListener('click', function(){
+      root.dataset.theme = isDark() ? 'light' : 'dark';
+      render();
+    });
+    render();
+  })();
+</script>
+</body>
+</html>
