@@ -196,5 +196,14 @@
     "note": "All cookbook examples already ported or covered by open PR #517; no non-overlapping port remains. Prepared a standalone async block-text example instead, verified with stubs/fake API only, no live Notion call. Ask maintainer direction before submitting; draft not posted. Comment posted 2026-12-14: https://github.com/ramnes/notion-sdk-py/issues/278#issuecomment-7690279926",
     "target": "ramnes/notion-sdk-py",
     "checked_on": "2026-12-14"
+  },
+  {
+    "repository": "appwrite/templates",
+    "number": 533,
+    "title": "Python discord-command-bot body_binary typo and dict access fix",
+    "status": "PR submitted, awaiting review",
+    "note": "Submitted 2026-12-19: https://github.com/appwrite/templates/pull/533. Fixed context.req.body_bianary typo to body_binary and interaction attribute access to dict access (interaction[\"type\"], interaction[\"data\"][\"name\"]) in python/discord_command_bot. CI awaiting maintainer approval.",
+    "target": "appwrite/templates",
+    "checked_on": "2026-12-19"
   }
 ]
