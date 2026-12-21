@@ -179,7 +179,7 @@
   <div class="stats">
     <div class="stat"><div class="num merged">4</div><div class="label">머지된 PR</div></div>
     <div class="stat"><div class="num open">9</div><div class="label">리뷰 대기 중</div></div>
-    <div class="stat"><div class="num">14</div><div class="label">제출한 PR</div></div>
+    <div class="stat"><div class="num">15</div><div class="label">제출한 PR</div></div>
     <div class="stat"><div class="num">8</div><div class="label">기여한 레포</div></div>
   </div>
 
@@ -353,13 +353,22 @@
         <div class="side"><span class="badge closed">닫힘</span><span class="date">2026-12-16 제출</span></div>
       </article>
 
+      <article class="row">
+        <div class="main">
+          <span class="repo">unjs/consola</span>
+          <h3><a href="https://github.com/unjs/consola/pull/475">pause 중 쌓인 raw 로그의 플래그 유지 (#475)</a></h3>
+          <p><code>resumeLogs()</code>가 큐에 쌓인 <code>.raw()</code> 호출의 <code>isRaw</code> 플래그를 버려 로그 객체가 병합되던 문제를 고쳤습니다. 레포의 자동화 검사가 제출 방식을 문제 삼아 같은 날 닫혔습니다.</p>
+        </div>
+        <div class="side"><span class="badge closed">닫힘</span><span class="date">2026-12-21 제출</span></div>
+      </article>
+
 <article class="row">
         <div class="main">
           <span class="repo">unjs/h3</span>
           <h3><a href="https://github.com/unjs/h3/issues/1610">동기 <code>next()</code> 호출 시 응답 리스너 누수 수정 (#1610 초안)</a></h3>
-          <p>미들웨어가 동기적으로 <code>next()</code>를 호출하면 응답의 <code>close</code>·<code>error</code> 리스너가 지워지지 않고 쌓이던 문제의 패치와 회귀 테스트를 준비했습니다. 레포 테스트 실행 후 제출 예정입니다.</p>
+          <p>미들웨어가 동기적으로 <code>next()</code>를 호출하면 응답의 <code>close</code>·<code>error</code> 리스너가 지워지지 않고 쌓이던 문제의 패치와 회귀 테스트를 준비했습니다. 이미 같은 수정의 열린 PR이 2건 있어 제출하지 않았습니다.</p>
         </div>
-        <div class="side"><span class="badge held">보류</span><span class="date">제출 전 테스트 필요</span></div>
+        <div class="side"><span class="badge held">제외</span><span class="date">중복 PR 존재</span></div>
       </article>
 
       <article class="row">

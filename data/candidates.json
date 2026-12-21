@@ -246,8 +246,8 @@
     "repository": "unjs/consola",
     "number": 438,
     "title": "resumeLogs drops isRaw flag, mangling .raw() calls queued during pause",
-    "status": "draft prepared, not submitted",
-    "note": "Patch prepared 2026-12-21 at ~/workspace/opensource/pass-2026-12-21d/consola-438/. resumeLogs replayed queued logs without the stored isRaw flag; fix forwards item[3]. Regression test fails before, passes after; test/consola.test.ts 4 passed. Duplicate check 2026-12-21: open-PR keyword searches resumeLogs/isRaw/438 all 0; raw search hits unrelated.",
+    "status": "submitted as PR #475, closed unmerged 2026-12-21 (repository automation check)",
+    "note": "Submitted 2026-12-21 as https://github.com/unjs/consola/pull/475. Closed same day by pi0x: repository automated check flagged the PR as automation-opened; fix itself not disputed. Do not resubmit to unjs repos without human involvement. Patch at ~/workspace/opensource/pass-2026-12-21d/consola-438/.",
     "target": "unjs/consola",
     "checked_on": "2026-12-21"
   }
