@@ -250,5 +250,14 @@
     "note": "Submitted 2026-12-21 as https://github.com/unjs/consola/pull/475. Closed same day by pi0x: repository automated check flagged the PR as automation-opened; fix itself not disputed. Do not resubmit to unjs repos without human involvement. Patch at ~/workspace/opensource/pass-2026-12-21d/consola-438/.",
     "target": "unjs/consola",
     "checked_on": "2026-12-21"
+  },
+  {
+    "repository": "micromatch/picomatch",
+    "number": 217,
+    "title": "Reusable matcher with g/y flags alternates results via lastIndex",
+    "status": "draft prepared, not submitted",
+    "note": "Patch prepared 2026-12-21 at ~/workspace/opensource/pass-2026-12-21e/picomatch-217/. Reset regex.lastIndex before exec/test when global/sticky; regression tests added; npm test 2001 passing. Duplicate check: linked PRs #218/#233/#280 all closed, open-PR keyword searches lastIndex/217 0 hits. Base branch master. Upstream merges slow (last 2026-08-27).",
+    "target": "micromatch/picomatch",
+    "checked_on": "2026-12-21"
   }
 ]
