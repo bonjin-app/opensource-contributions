@@ -178,8 +178,8 @@
 
   <div class="stats">
     <div class="stat"><div class="num merged">4</div><div class="label">머지된 PR</div></div>
-    <div class="stat"><div class="num open">8</div><div class="label">리뷰 대기 중</div></div>
-    <div class="stat"><div class="num">13</div><div class="label">제출한 PR</div></div>
+    <div class="stat"><div class="num open">9</div><div class="label">리뷰 대기 중</div></div>
+    <div class="stat"><div class="num">14</div><div class="label">제출한 PR</div></div>
     <div class="stat"><div class="num">8</div><div class="label">기여한 레포</div></div>
   </div>
 
@@ -254,6 +254,15 @@
     <div class="list">
 
 <article class="row">
+        <div class="main">
+          <span class="repo">callstack/react-native-builder-bob</span>
+          <h3><a href="https://github.com/callstack/react-native-builder-bob/pull/970">선언 파일 import에 확장자 추가 (#970)</a></h3>
+          <p>플랫폼별 선언 파일(<code>foo.web.d.ts</code>)이 옆에 있으면 선언 파일 import가 확장자 없이 남아 <code>nodenext</code> 환경에서 깨지던 문제를, 선언 파일 재작성 시 플랫폼 변형 규칙을 적용하지 않도록 고쳤습니다. JS 출력 동작은 그대로입니다.</p>
+        </div>
+        <div class="side"><span class="badge open">리뷰 대기</span><span class="date">2026-12-21 제출</span></div>
+      </article>
+
+      <article class="row">
         <div class="main">
           <span class="repo">open-circle/valibot</span>
           <h3><a href="https://github.com/open-circle/valibot/pull/1854">한국어 에러 메시지를 자연스럽게 다듬기 (#1854)</a></h3>
@@ -344,6 +353,15 @@
         <div class="side"><span class="badge closed">닫힘</span><span class="date">2026-12-16 제출</span></div>
       </article>
 
+<article class="row">
+        <div class="main">
+          <span class="repo">unjs/h3</span>
+          <h3><a href="https://github.com/unjs/h3/issues/1610">동기 <code>next()</code> 호출 시 응답 리스너 누수 수정 (#1610 초안)</a></h3>
+          <p>미들웨어가 동기적으로 <code>next()</code>를 호출하면 응답의 <code>close</code>·<code>error</code> 리스너가 지워지지 않고 쌓이던 문제의 패치와 회귀 테스트를 준비했습니다. 레포 테스트 실행 후 제출 예정입니다.</p>
+        </div>
+        <div class="side"><span class="badge held">보류</span><span class="date">제출 전 테스트 필요</span></div>
+      </article>
+
       <article class="row">
         <div class="main">
           <span class="repo">pallets/click</span>
@@ -395,7 +413,7 @@
   </div>
 
   <footer>
-    <p>기록 레포: <a href="https://github.com/bonjin-app/opensource-contributions">bonjin-app/opensource-contributions</a> · 마지막 업데이트 2026-12-17</p>
+    <p>기록 레포: <a href="https://github.com/bonjin-app/opensource-contributions">bonjin-app/opensource-contributions</a> · 마지막 업데이트 2026-12-21</p>
   </footer>
 
 </div>
