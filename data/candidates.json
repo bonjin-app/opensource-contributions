@@ -232,5 +232,14 @@
     "note": "Excluded 2026-12-21: two duplicate PRs already open for this issue, so the prepared draft was not submitted.",
     "target": "unjs/h3",
     "checked_on": "2026-12-21"
+  },
+  {
+    "repository": "preactjs/signals",
+    "number": 995,
+    "title": "Computed keeps RUNNING after an exception escapes _refresh",
+    "status": "draft prepared, not submitted",
+    "note": "Patch prepared 2026-12-21 at ~/workspace/opensource/pass-2026-12-21c/signals-995/. _refresh set RUNNING before needsToRecompute outside any try, so a transient exception left every later read throwing Cycle detected; endBatch had the same gap for batchDepth. Fix clears RUNNING in finally, marks outdated and rewinds global version, and resets batch state in finally. Regression test added; core signal tests 187 passed, 2 skipped. No linked PR or comments on the issue as of 2026-12-21.",
+    "target": "preactjs/signals",
+    "checked_on": "2026-12-21"
   }
 ]
