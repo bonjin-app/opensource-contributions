@@ -255,9 +255,27 @@
     "repository": "micromatch/picomatch",
     "number": 217,
     "title": "Reusable matcher with g/y flags alternates results via lastIndex",
-    "status": "draft prepared, not submitted",
-    "note": "Patch prepared 2026-12-21 at ~/workspace/opensource/pass-2026-12-21e/picomatch-217/. Reset regex.lastIndex before exec/test when global/sticky; regression tests added; npm test 2001 passing. Duplicate check: linked PRs #218/#233/#280 all closed, open-PR keyword searches lastIndex/217 0 hits. Base branch master. Upstream merges slow (last 2026-08-27).",
+    "status": "submitted as PR #285, awaiting review",
+    "note": "Submitted 2026-12-21 as https://github.com/micromatch/picomatch/pull/285. Reset regex.lastIndex before exec/test when global/sticky; npm test 2001 passing. CI awaiting maintainer workflow approval as of 2026-12-22.",
     "target": "micromatch/picomatch",
-    "checked_on": "2026-12-21"
+    "checked_on": "2026-12-22"
+  },
+  {
+    "repository": "umami-software/umami",
+    "number": 4974,
+    "title": "i18n(ko-KR): add 49 missing Korean translations",
+    "status": "submitted as PR #4974, awaiting review",
+    "note": "Submitted 2026-12-22 as https://github.com/umami-software/umami/pull/4974, base dev. ko-KR was missing 49 keys present in en-US (710/759), falling back to English; added aiTraffic section (38), replay labels and others, translation-only. Key sets verified 759=759, no placeholders mismatch. Duplicate check: open PRs searched Korean/ko-KR, none. CI/Gitleaks awaiting maintainer approval; Vercel checks failing on deploy authorization, not code.",
+    "target": "umami-software/umami",
+    "checked_on": "2026-12-22"
+  },
+  {
+    "repository": "WhiteTowerAI/ohmygame",
+    "number": 1992,
+    "title": "docs(readme): add Korean README",
+    "status": "submitted as PR #1992, awaiting review",
+    "note": "Submitted 2026-12-22 as https://github.com/WhiteTowerAI/ohmygame/pull/1992, base dev. README existed in English/Chinese/Japanese only; added README.ko.md full translation plus language links and AGENTS.md translation rule. All 48 URLs and 10 sections matched. Duplicate check: open PRs/issues searched Korean/README.ko, none. Workflows awaiting maintainer approval.",
+    "target": "WhiteTowerAI/ohmygame",
+    "checked_on": "2026-12-22"
   }
 ]
