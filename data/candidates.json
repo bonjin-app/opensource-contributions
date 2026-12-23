@@ -273,9 +273,18 @@
     "repository": "WhiteTowerAI/ohmygame",
     "number": 1992,
     "title": "docs(readme): add Korean README",
-    "status": "submitted as PR #1992, awaiting review",
-    "note": "Submitted 2026-12-22 as https://github.com/WhiteTowerAI/ohmygame/pull/1992, base dev. README existed in English/Chinese/Japanese only; added README.ko.md full translation plus language links and AGENTS.md translation rule. All 48 URLs and 10 sections matched. Duplicate check: open PRs/issues searched Korean/README.ko, none. Workflows awaiting maintainer approval.",
+    "status": "merged as PR #1992",
+    "note": "Submitted 2026-12-22 as https://github.com/WhiteTowerAI/ohmygame/pull/1992, base dev. README existed in English/Chinese/Japanese only; added README.ko.md full translation plus language links and AGENTS.md translation rule. All 48 URLs and 10 sections matched. Duplicate check: open PRs/issues searched Korean/README.ko, none. Workflows awaiting maintainer approval. Merged 2026-12-22 (2026-12-22T07:11:37Z).",
     "target": "WhiteTowerAI/ohmygame",
-    "checked_on": "2026-12-22"
+    "checked_on": "2026-12-23"
+  },
+  {
+    "repository": "super-productivity/super-productivity",
+    "number": 12679,
+    "title": "i18n(ko): complete Korean translation (add 155 missing keys)",
+    "status": "submitted as PR #12679, awaiting review; conflict with master found 2026-12-23, fix prepared",
+    "note": "Submitted 2026-12-22 as https://github.com/super-productivity/super-productivity/pull/12679, base master. Added 155 missing ko keys, removed 34 obsolete. On 2026-12-23 mergeable_state was dirty: upstream added 18 new en keys and changed ko values; rebuilt ko.json on current master (3157/3157 keys, 18 new keys translated) prepared at workspace/opensource/daily-2026-12-23/super-stage, push pending. Welcome bot comment only; workflows awaiting maintainer approval.",
+    "target": "super-productivity/super-productivity",
+    "checked_on": "2026-12-23"
   }
 ]
