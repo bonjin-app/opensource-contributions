@@ -219,10 +219,10 @@
     "repository": "callstack/react-native-builder-bob",
     "number": 966,
     "title": "Declaration imports of platform-specific modules stay extensionless",
-    "status": "PR submitted, awaiting review",
-    "note": "Submitted 2026-12-21: https://github.com/callstack/react-native-builder-bob/pull/970. Declaration import rewriting now passes platforms: [] so the extension is added whenever the base declaration exists, even when a platform variant such as foo.web.d.ts sits next to it; JS output keeps the platform-variant behavior. Resolver cases verified directly; full vitest run not done (dependencies not installed). CI awaiting maintainer approval.",
+    "status": "PR #970 withdrawn 2026-12-24 after maintainer direction",
+    "note": "Submitted 2026-12-21: https://github.com/callstack/react-native-builder-bob/pull/970. Maintainer satya164 replied 2026-12-23 that platform-specific extensions are fundamentally incompatible with Node.js ESM resolution and the extensionless declaration imports are intentional (types should match runtime); consumers should use moduleResolution bundler. Accepted the direction, posted a reply and closed the PR on 2026-12-24: https://github.com/callstack/react-native-builder-bob/pull/970#issuecomment-8016151653 . Do not resubmit.",
     "target": "callstack/react-native-builder-bob",
-    "checked_on": "2026-12-21"
+    "checked_on": "2026-12-24"
   },
   {
     "repository": "unjs/h3",
@@ -282,9 +282,9 @@
     "repository": "super-productivity/super-productivity",
     "number": 12679,
     "title": "i18n(ko): complete Korean translation (add 155 missing keys)",
-    "status": "submitted as PR #12679, awaiting review; conflict with master found 2026-12-23, fix prepared",
-    "note": "Submitted 2026-12-22 as https://github.com/super-productivity/super-productivity/pull/12679, base master. Added 155 missing ko keys, removed 34 obsolete. On 2026-12-23 mergeable_state was dirty: upstream added 18 new en keys and changed ko values; rebuilt ko.json on current master (3157/3157 keys, 18 new keys translated) prepared at workspace/opensource/daily-2026-12-23/super-stage, push pending. Welcome bot comment only; workflows awaiting maintainer approval.",
+    "status": "closed 2026-12-23, incorporated into merged PR #12761 with co-author credit",
+    "note": "Submitted 2026-12-22 as https://github.com/super-productivity/super-productivity/pull/12679, base master. Added 155 missing ko keys, removed 34 obsolete; conflict with master resolved 2026-12-23 (ko.json rebuilt, 3157/3157). Maintainer johannesjo included the translation in #12761 (all languages, merged 2026-12-23T05:59:04Z), credited bonjin-app as co-author there, and closed #12679 on 2026-12-23. Thank-you comment posted 2026-12-24: https://github.com/super-productivity/super-productivity/pull/12679#issuecomment-8016198493",
     "target": "super-productivity/super-productivity",
-    "checked_on": "2026-12-23"
+    "checked_on": "2026-12-24"
   }
 ]

@@ -177,8 +177,8 @@
 <div class="wrap">
 
   <div class="stats">
-    <div class="stat"><div class="num merged">5</div><div class="label">머지된 PR</div></div>
-    <div class="stat"><div class="num open">12</div><div class="label">리뷰 대기 중</div></div>
+    <div class="stat"><div class="num merged">6</div><div class="label">머지·통합 반영</div></div>
+    <div class="stat"><div class="num open">10</div><div class="label">리뷰 대기 중</div></div>
     <div class="stat"><div class="num">19</div><div class="label">제출한 PR</div></div>
     <div class="stat"><div class="num">12</div><div class="label">기여한 레포</div></div>
   </div>
@@ -255,21 +255,22 @@
       </article>
 
     </div>
-  </section>
+  <article class="row">
+        <div class="main">
+          <span class="repo">super-productivity/super-productivity</span>
+          <h3><a href="https://github.com/super-productivity/super-productivity/pull/12679">한국어 번역 완성, 누락 155키 추가 (#12679)</a></h3>
+          <p>한국어 UI에서 영어로 폴백되던 155개 키를 번역하고 낡은 키 34개를 정리해 영어와 키 수를 맞췄습니다. 메인테이너가 전 언어 통합 PR #12761에 이 번역을 포함해 머지했고, 공동 작성자로 credited 됐습니다.</p>
+        </div>
+        <div class="side"><span class="badge merged">통합 반영</span><span class="date">2026-12-23 반영</span></div>
+      </article>
+</section>
 
   <section id="open">
     <h2><span class="dot open"></span>제출 · 리뷰 대기 중</h2>
     <p class="section-desc">중복 PR이 없는지 확인하고, 재현과 테스트를 마친 뒤 제출한 PR입니다. 메인테이너 리뷰를 기다리고 있습니다.</p>
     <div class="list">
 
-<article class="row">
-        <div class="main">
-          <span class="repo">super-productivity/super-productivity</span>
-          <h3><a href="https://github.com/super-productivity/super-productivity/pull/12679">한국어 번역 완성, 누락 155키 추가 (#12679)</a></h3>
-          <p>한국어 UI에서 영어로 폴백되던 155개 키를 번역하고 낡은 키 34개를 정리해 영어와 키 수를 맞췄습니다.</p>
-        </div>
-        <div class="side"><span class="badge open">리뷰 대기</span><span class="date">2026-12-22 제출</span></div>
-      </article>
+
 
 
       <article class="row">
@@ -290,14 +291,7 @@
         <div class="side"><span class="badge open">리뷰 대기</span><span class="date">2026-12-21 제출</span></div>
       </article>
 
-      <article class="row">
-        <div class="main">
-          <span class="repo">callstack/react-native-builder-bob</span>
-          <h3><a href="https://github.com/callstack/react-native-builder-bob/pull/970">선언 파일 import에 확장자 추가 (#970)</a></h3>
-          <p>플랫폼별 선언 파일(<code>foo.web.d.ts</code>)이 옆에 있으면 선언 파일 import가 확장자 없이 남아 <code>nodenext</code> 환경에서 깨지던 문제를, 선언 파일 재작성 시 플랫폼 변형 규칙을 적용하지 않도록 고쳤습니다. JS 출력 동작은 그대로입니다.</p>
-        </div>
-        <div class="side"><span class="badge open">리뷰 대기</span><span class="date">2026-12-21 제출</span></div>
-      </article>
+      
 
       <article class="row">
         <div class="main">
@@ -380,6 +374,15 @@
     <h2><span class="dot held"></span>닫힘 · 보류 중인 초안</h2>
     <p class="section-desc">방향이 맞지 않아 닫힌 PR과, 레포 규칙 때문에 제출을 기다리는 초안입니다. 이유를 기록해 같은 실수를 반복하지 않습니다.</p>
     <div class="list">
+<article class="row">
+        <div class="main">
+          <span class="repo">callstack/react-native-builder-bob</span>
+          <h3><a href="https://github.com/callstack/react-native-builder-bob/pull/970">선언 파일 import에 확장자 추가 (#970)</a></h3>
+          <p>플랫폼별 선언 파일(<code>foo.web.d.ts</code>)이 옆에 있으면 선언 파일 import가 확장자 없이 남아 <code>nodenext</code> 환경에서 깨지던 문제를, 선언 파일 재작성 시 플랫폼 변형 규칙을 적용하지 않도록 고쳤습니다. JS 출력 동작은 그대로였지만, 메인테이너가 플랫폼별 확장자는 Node ESM과 근본적으로 맞지 않아 의도된 동작이라고 설명해, 방향을 받아들이고 직접 닫았습니다.</p>
+        </div>
+        <div class="side"><span class="badge closed">닫힘</span><span class="date">2026-12-24 철회</span></div>
+      </article>
+
 
       <article class="row">
         <div class="main">
