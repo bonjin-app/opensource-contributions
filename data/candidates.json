@@ -166,9 +166,9 @@
     "number": 5701,
     "title": "Greedy regex param swallows later route in RegExpRouter",
     "status": "investigating",
-    "note": "Reproduced locally on hono 4.13.23 and 5.0.2: default/RegExpRouter return 404, Trie/Pattern/Linear return 200. Maintainers confirmed bug; another contributor claimed it and a second asked to contribute. Hono PRs are maintainer-only, external proposals go via issues. Draft kept, not posted; monitor.",
+    "note": "Reproduced locally on hono 4.13.23 and 5.0.2: default/RegExpRouter return 404, Trie/Pattern/Linear return 200. Maintainers confirmed bug; another contributor claimed it and a second asked to contribute. Hono PRs are maintainer-only, external proposals go via issues. Draft kept, not posted; monitor. On 2026-12-24 another contributor (adityajai119) posted a fork fix with regression tests; still monitoring only, no competing submission.",
     "target": "honojs/hono",
-    "checked_on": "2026-12-14"
+    "checked_on": "2026-12-25"
   },
   {
     "repository": "drizzle-team/drizzle-orm",
@@ -286,5 +286,14 @@
     "note": "Submitted 2026-12-22 as https://github.com/super-productivity/super-productivity/pull/12679, base master. Added 155 missing ko keys, removed 34 obsolete; conflict with master resolved 2026-12-23 (ko.json rebuilt, 3157/3157). Maintainer johannesjo included the translation in #12761 (all languages, merged 2026-12-23T05:59:04Z), credited bonjin-app as co-author there, and closed #12679 on 2026-12-23. Thank-you comment posted 2026-12-24: https://github.com/super-productivity/super-productivity/pull/12679#issuecomment-8016198493",
     "target": "super-productivity/super-productivity",
     "checked_on": "2026-12-24"
+  },
+  {
+    "repository": "FreshRSS/FreshRSS",
+    "number": 9980,
+    "title": "i18n: translate the remaining Korean (ko) strings",
+    "status": "merged 2026-12-26",
+    "note": "Submitted 2026-12-26 as https://github.com/FreshRSS/FreshRSS/pull/9980, base edge. Translated the last 6 ko TODO strings (admin.stats.average, feedback.category.muted/unmuted, gen.action.mute_all_feeds/unmute_all_feeds, sub.feed.kind.plain_text), README/README.fr ko row 99%->100%, CREDITS entry. Key parity 1401=1401, placeholder preserved; composer translations script not run locally, stated in PR. Duplicate check: open PRs Korean/mute_all_feeds 0. Merged 2026-12-26T19:21:13Z by Alkarex (\"Thanks!\"); CREDITS entry already included in the merge. https://github.com/FreshRSS/FreshRSS/pull/9980",
+    "target": "FreshRSS/FreshRSS",
+    "checked_on": "2026-12-27"
   }
 ]
