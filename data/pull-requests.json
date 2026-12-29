@@ -240,5 +240,16 @@
     "merge_commit_sha": null,
     "verified_on": "2026-12-27",
     "license_spdx": "AGPL-3.0"
+  },
+  {
+    "repository": "hoppscotch/hoppscotch",
+    "number": 6982,
+    "author": "bonjin-app",
+    "title": "feat(i18n): add Korean translations for sh-admin",
+    "status": "open",
+    "merged_at": null,
+    "merge_commit_sha": null,
+    "verified_on": "2026-12-29",
+    "license_spdx": "MIT"
   }
 ]
