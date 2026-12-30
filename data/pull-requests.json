@@ -262,5 +262,16 @@
     "merge_commit_sha": null,
     "verified_on": "2026-12-30",
     "license_spdx": null
+  },
+  {
+    "repository": "flatpickr/flatpickr",
+    "number": 3157,
+    "author": "bonjin-app",
+    "title": "feat(l10n): add missing labels to Korean locale",
+    "status": "open",
+    "merged_at": null,
+    "merge_commit_sha": null,
+    "verified_on": "2026-12-30",
+    "license_spdx": "MIT"
   }
 ]
