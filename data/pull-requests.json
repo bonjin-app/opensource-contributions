@@ -251,5 +251,16 @@
     "merge_commit_sha": null,
     "verified_on": "2026-12-30",
     "license_spdx": "MIT"
+  },
+  {
+    "repository": "appwrite/templates",
+    "number": 541,
+    "author": "bonjin-app",
+    "title": "fix(github-issue-bot): reject webhook requests without a signature header",
+    "status": "open",
+    "merged_at": null,
+    "merge_commit_sha": null,
+    "verified_on": "2026-12-30",
+    "license_spdx": null
   }
 ]

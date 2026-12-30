@@ -4,4 +4,5 @@
 - Proposals appwrite/appwrite #17350 and #18220: no replies yet. Tracked issues (workers-sdk #17579, toolkit #2484/#2562, drizzle-orm #6764, notion-sdk-py #278, hono #5701) unchanged.
 - pallets/click #3914: no duplicate open PR found; collaborators-only restriction unchanged as far as can be checked without attempting creation.
 - Showcase repair: live page still showed merged 6 / awaiting 10 / submitted 19 because docs/index.html had not been updated for FreshRSS #9980 (merged) or hoppscotch #6982 (submitted), and data/pull-requests.json lacked the FreshRSS merge_commit_sha (28b1219799ba9a72b9f17f01f57c8cce52ee91ca), which also fails scripts/portfolio.py validation. Both fixed in this commit; counts now merged+integrated 7, awaiting review 11, submitted 21, repos 17.
-- Totals: submitted 21, merged 6 + integrated 1, awaiting review 11.
+- New submission: appwrite/templates #541 (https://github.com/appwrite/templates/pull/541) for issue #350 — GitHub webhook signature check bypass when the x-hub-signature-256 header is missing; same one-line fix in the Node.js and TypeScript github-issue-bot templates (2 files, +2/-2), no conflicts, workflows awaiting maintainer approval. Duplicate check by keywords found no competing PR.
+- Totals: submitted 22, merged 6 + integrated 1, awaiting review 12.
