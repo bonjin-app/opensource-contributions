@@ -237,8 +237,8 @@
     "title": "i18n: translate the remaining Korean (ko) strings",
     "status": "merged",
     "merged_at": "2026-12-26T19:21:13Z",
-    "merge_commit_sha": null,
-    "verified_on": "2026-12-27",
+    "merge_commit_sha": "28b1219799ba9a72b9f17f01f57c8cce52ee91ca",
+    "verified_on": "2026-12-30",
     "license_spdx": "AGPL-3.0"
   },
   {
@@ -249,7 +249,7 @@
     "status": "open",
     "merged_at": null,
     "merge_commit_sha": null,
-    "verified_on": "2026-12-29",
+    "verified_on": "2026-12-30",
     "license_spdx": "MIT"
   }
 ]
