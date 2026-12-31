@@ -1,0 +1,9 @@
+# Daily check 2026-12-31
+
+- Open PRs (13): utopia-php/database #1123, appwrite/appwrite #17180, appwrite/templates #532/#533/#541, appwrite/sdk-generator #2314, cloudflare/cloudflare-python #2761, actions/github-script #734, open-circle/valibot #1854, micromatch/picomatch #285, umami-software/umami #4974, hoppscotch/hoppscotch #6982, flatpickr/flatpickr #3157 — no new human replies, reviews, assignments, merges, or CI changes since the 2026-12-30 check (updated_at unchanged on all). valibot #1854 review threads remain resolved; picomatch #285 still has no check runs (workflow approval pending); umami #4974 checks unchanged; flatpickr #3157 tests/prettier still queued awaiting approval.
+- Proposals appwrite/appwrite #17350 and #18220: no replies yet. Tracked issues (workers-sdk #17579, toolkit #2484/#2562, drizzle-orm #6764, notion-sdk-py #278, hono #5701) unchanged.
+- pallets/click #3914: no duplicate open PR found.
+- Showcase live page verified reflecting the 2026-12-30 push: open/draft PRs 13, including appwrite/templates #541 and flatpickr/flatpickr #3157.
+- New submission: miniflux/v2 #4836 (https://github.com/miniflux/v2/pull/4836) — the Korean locale matches en_US at 610 keys, but page.settings.webauthn.clone_warning was still in English; translated that one string (+1/-1, one file). The locale README invites direct translation PRs; duplicate check by keywords found no competing PR. Go tests not run for this one-string change, stated in the PR. Merged the same day (2026-12-31T03:06:06Z, merge commit b6d4332fa6ecacfad6ac79bfc570cff18f0144e0).
+- Screening exclusions added: Stirling-PDF (Crowdin), seerr (Weblate), Kavita (Weblate), Komga (Weblate), Documenso (Crowdin + CLA), Formbricks (Lingo.dev), changedetection.io (public PRs closed), linkding (no Korean locale yet), Navidrome (translation platform), Open WebUI (CLA file present).
+- Totals: submitted 24, merged 7 + integrated 1, awaiting review 13.
