@@ -273,5 +273,16 @@
     "merge_commit_sha": null,
     "verified_on": "2026-12-30",
     "license_spdx": "MIT"
-  }
+  },
+    {
+    "repository": "miniflux/v2",
+    "number": 4836,
+    "author": "bonjin-app",
+    "title": "fix(locale): translate remaining Korean passkey warning",
+    "status": "merged",
+    "merged_at": "2026-12-31T03:06:06Z",
+    "merge_commit_sha": "b6d4332fa6ecacfad6ac79bfc570cff18f0144e0",
+    "verified_on": "2026-12-31",
+    "license_spdx": "Apache-2.0"
+    }
 ]
