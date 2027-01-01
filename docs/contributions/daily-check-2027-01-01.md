@@ -1,0 +1,9 @@
+# Daily check 2027-01-01
+
+- Open PRs (13 before today's submission): utopia-php/database #1123, appwrite/appwrite #17180, appwrite/templates #532/#533/#541, appwrite/sdk-generator #2314, cloudflare/cloudflare-python #2761, actions/github-script #734, open-circle/valibot #1854, micromatch/picomatch #285, umami-software/umami #4974, hoppscotch/hoppscotch #6982, flatpickr/flatpickr #3157 — no new replies, reviews, assignments, merges, or CI changes since the 2026-12-31 check (updated_at unchanged on all).
+- Proposals appwrite/appwrite #17350 and #18220: no replies yet. Tracked issues (workers-sdk #17579, toolkit #2484/#2562, drizzle-orm #6764, notion-sdk-py #278, hono #5701) unchanged. plotly/plotly.js #8289 still has only the `feature` label, no `ready-for-pr` yet.
+- pallets/click #3914: no duplicate PR found.
+- Showcase live page verified reflecting the 2026-12-31 push: open/draft PRs 13, miniflux/v2 #4836 listed as merged.
+- New submission: surveyjs/survey-library #12711 (https://github.com/surveyjs/survey-library/pull/12711) — the Korean dictionary was missing the whole `expressionFunctions` section (33 functions, 85 strings); added Korean translations with key/placeholder parity against `english.ts`, plus three auto-translation fixes (+217/-8, one file). The localization readme invites dictionary update PRs; no CLA or collaborator restriction; duplicate check found no competing PR. Full test suite not run, stated in the PR. Two workflows awaiting maintainer approval.
+- Screening exclusions added: LibreChat (Locize), LobeHub (daily auto-i18n workflow), lazygit (Crowdin), Dockge (Weblate), Coolify and Dolibarr (disclosure requirement; Dolibarr also Transifex-synced), Rallly (CLA), Bruno (i18n incomplete), File Browser (project ended).
+- Totals: submitted 25, merged 7 + integrated 1, awaiting review 14.
