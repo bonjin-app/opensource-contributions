@@ -284,5 +284,16 @@
     "merge_commit_sha": "b6d4332fa6ecacfad6ac79bfc570cff18f0144e0",
     "verified_on": "2026-12-31",
     "license_spdx": "Apache-2.0"
-    }
+    },
+  {
+    "repository": "surveyjs/survey-library",
+    "number": 12711,
+    "author": "bonjin-app",
+    "title": "i18n(ko): add expressionFunctions strings to Korean localization",
+    "status": "open",
+    "merged_at": null,
+    "merge_commit_sha": null,
+    "verified_on": "2027-01-01",
+    "license_spdx": "MIT"
+  }
 ]
